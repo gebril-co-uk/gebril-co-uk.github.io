@@ -1,680 +1,144 @@
+<!DOCTYPE html>
+<html lang="en-GB">
 <head>
-    <title>
-        Alloy Design & Phase Transformations Research Group
-    </title>
-    <link rel="icon" type="image/png" href="https://gebril.co.uk/files/Favicon.png"/>
-    <meta name="description" content="The Alloy Design & Phase Transformations Research Group investigates atomic-scale mechanisms in materials, combining chemistry, mechanical testing, and machine learning to design advanced, high-performance alloys.">
-    <link rel="stylesheet" href="styles/shared.css">
-    <link rel="stylesheet" href="styles/index.css">
-    <link rel="stylesheet" href="styles/navbar.css">
-    <link rel="preconnect" href="https://fonts.googleapis.com">
-    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/4.7.0/css/font-awesome.min.css">
-    <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Quicksand:wght@300;400;500;600;700&display=swap">
-
-
-
-    <style>
-        .container {
-            display: flex;
-            justify-content: space-between;
-            align-items: flex-start;
-            flex-wrap: wrap;
-
-            
-            
-        }
-
-        .item {
-            flex-basis: calc(50% - 8px); /* 50% width with some margin */ I can change these for example 40px, higher for more margin
-            margin: 10px; /* Add margin for spacing */
-            margin-bottom: 40px; /* Add space below each item */  /* Or */ /* padding-bottom: 20px; /* Add space inside each item */
-            /* position: relative; /* Add position:relative to the item container */
-            grid-row-start: 1;
-            grid-row-end: 3;
-            text-align: justify;   /* This makes lines end at the same point */
-            overflow: hidden;
-            text-overflow: ellipsis;
-            border-radius: 3px;
-
-        }
-
-        .item img {
-            max-width: 100%;
-            height: auto;
-            /*display: block; /* Ensure the images and videos don't have extra spacing */
-
-        }
-
-        .video {
-            position: relative; /* Add position:relative to the video container */
-
-        }
-
-        .video video {
-            max-width: 100%;
-            height: auto;
-
-        }
-
-        .explanation {
-            text-align: justify;   /* This makes lines end at the same point */
-           /* text-align: left;*/
-            margin-top: 10px;
-           /* margin-bottom: 40px;*/
-            background-color: rgba(255, 255, 255, 0.8); /* Optional: Add a semi-transparent background */
-            padding: 0px; /* Optional: Add padding for better visibility */
-        /*position: absolute; /* Add position:absolute to explanations */
-        /*bottom: 0; /* Place explanations at the bottom of their respective containers */
-        /*left: 0;
-        /*right: 0;*/
-
-        }
-
-        .links {
-         margin-top: 20px;
-         }
-
-        .links ul li a:link, 
-        .links ul li a:active {
-            color: #0077cc;
-            text-decoration: none;
-            font-weight: 500;
-        }
-        
-        .links ul li a:hover {
-            text-decoration: underline;
-        }
-        
-        .links ul li a:visited, 
-        .links ul li a:active {
-            color: darkred !important;
-        }
-
-
-        
-
-
-
-
-        /*.page {
-         /* margin: 0; */ /* Remove default margins */  /* this will delete all the bage sitting including shifting all thed data to th left*/ 
-        /*padding: 0; /* Remove default padding 
-        } */
-
-        /* .page h3 { 
-        margin-top: 80px; /* Add margin to the title to control spacing */
-        /* padding: 0; */ /* Remove default padding
-
-        } */
-
-
-
-        .index-left-logo {
-            position: absolute;
-            top: 135px; /* below navbar + title */
-            left: calc(50% - 650px); /* align with page content */
-            width: 200px;
-            text-align: center;
-            
-        }
-        
-        .index-left-logo img {
-            width: 100%;
-            max-width: 180px;
-            height: auto;
-            opacity: 0.95;
-        }
-
-        @media (max-width: 1200px) {
-        .index-left-logo {
-            display: none;
-           }
-        }
-
-
-
-        .research-carousel {
-    margin-top: 60px;
-    text-align: center;
-}
-
-.carousel-wrapper {
-    position: relative;
-    overflow: hidden;
-    border-radius: 12px;
-}
-
-/* Track */
-.carousel-track {
-    display: flex;
-    transition: transform 0.6s ease-in-out;
-}
-
-/* Slide */
-.carousel-slide {
-    min-width: 100%;
-    display: flex;
-    flex-direction: column;
-}
-
-/* Image & video */
-.carousel-slide img,
-.carousel-slide video {
-    width: 100%;
-    height: 420px;
-    object-fit: contain;
-    background: font-weight;
-}
-
-/* Caption */
-.carousel-caption {
-    position: static; /* remove overlay */
-    /* background: #f8f8f8; */
-    color: #222;
-    padding: 8px 20px;
-    text-align: left;
-}
-
-.carousel-caption h2 {
-    margin: 0;
-    font-size: 20px;
-}
-
-.carousel-caption p {
-    margin-top: 6px;
-    opacity: 0.9;
-}
-
-/* Arrows */
-.carousel-btn {
-    position: absolute;
-    top: 50%;
-    transform: translateY(-50%);
-    font-size: 24px;
-    background: rgba(0,0,0,0.3);
-    color: white;
-    border: none;
-    padding: 10px;
-    cursor: pointer;
-    border-radius: 50%;
-}
-
-.carousel-btn:hover {
-    background: rgba(0,0,0,0.8);
-}
-
-.prev { left: 15px; }
-.next { right: 15px; }
-
-
-.carousel-dots {
-    position: absolute;
-    bottom: 0px;
-    width: 100%;
-    text-align: center;
-}
-
-
-.dot {
-    display: inline-block;
-    width: 10px;
-    height: 10px;
-    margin: 5px;
-    background: rgba(0,0,0,0.3); /* grey/black */
-    border-radius: 50%;
-    cursor: pointer;
-    transition: 0.3s;
-}
-
-.dot.active {
-    background: black;
-    width: 18px;
-    border-radius: 10px;
-}
-    </style>
-
-      
-    <!-- Google Tag Manager -->
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Alloy Design & Phase Transformations Research Group</title>
+  <meta name="description" content="The Alloy Design & Phase Transformations Research Group investigates atomic-scale mechanisms in materials, combining chemistry, mechanical testing, and machine learning to design advanced, high-performance alloys.">
+  <link rel="icon" type="image/png" href="files/Favicon.png">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Archivo:wdth,wght@100..125,500..750&family=IBM+Plex+Mono:wght@400;500&family=IBM+Plex+Sans:wght@400;500;600&display=swap">
+  <link rel="stylesheet" href="styles/site.css">
+  <script>document.documentElement.classList.add('js')</script>
+  <script src="js/site.js" defer></script>
+  <!-- Google Tag Manager -->
 <script>(function(w,d,s,l,i){w[l]=w[l]||[];w[l].push({'gtm.start':
 new Date().getTime(),event:'gtm.js'});var f=d.getElementsByTagName(s)[0],
 j=d.createElement(s),dl=l!='dataLayer'?'&l='+l:'';j.async=true;j.src=
 'https://www.googletagmanager.com/gtm.js?id='+i+dl;f.parentNode.insertBefore(j,f);
 })(window,document,'script','dataLayer','GTM-TT2JC483');</script>
 <!-- End Google Tag Manager -->
-
-
-
-
-
-
-
 </head>
-
-
-
-<script>
-document.addEventListener("DOMContentLoaded", () => {
-
-    let index = 0;
-    const track = document.querySelector('.carousel-track');
-    const slides = document.querySelectorAll('.carousel-slide');
-    const dots = document.querySelectorAll('.dot');
-    const total = slides.length;
-    let interval;
-
-    function updateSlide() {
-        track.style.transform = `translateX(-${index * 100}%)`;
-
-        // Update dots
-        dots.forEach(dot => dot.classList.remove('active'));
-        dots[index].classList.add('active');
-    }
-
-    function nextSlide() {
-        index = (index + 1) % total;
-        updateSlide();
-    }
-
-    function prevSlide() {
-        index = (index - 1 + total) % total;
-        updateSlide();
-    }
-
-    document.querySelector('.next').onclick = nextSlide;
-    document.querySelector('.prev').onclick = prevSlide;
-
-    // Dot click navigation 🔥
-    dots.forEach((dot, i) => {
-        dot.addEventListener('click', () => {
-            index = i;
-            updateSlide();
-        });
-    });
-
-    /* Auto-slide */
-    function startAuto() {
-        interval = setInterval(nextSlide, 4000);
-    }
-
-    function stopAuto() {
-        clearInterval(interval);
-    }
-
-    const wrapper = document.querySelector('.carousel-wrapper');
-
-    wrapper.addEventListener('mouseenter', stopAuto);
-    wrapper.addEventListener('mouseleave', startAuto);
-
-    startAuto();
-
-});
-</script>
-
-
-
-
-
-
-
-
 <body>
-    <div class="nav" id="navbar">
-        <div class="innernav">
-            <div class="navtext">   
-
-                <div class="logo">
-                    <li style="float: left;"><a href="index">Alloy Design & Phase Transformations Research Group</a></li>
-                </div>    
-
-                <!--<div class="navcontent" style="display: flex; justify-content: space-between; align-items: center;">
-  <div class="logo" style="display: flex; align-items: center; gap: 10px;">
-    <img src="./files/logo.png" alt="Logo" style="height: 50px; width: auto;">
-    <a href="index" style="color: white; font-weight: 900; text-decoration: none; font-size: 16px;">
-      Advanced Phase Transformations Research Group
-    </a>
-  </div>
--->
-
-
-                <div class="navlinks">
-                    <li style="float: right;"><a href="photographs">Photographs</a></li>
-                    <li style="float: right;"><a href="equipment">Equipment</a></li>
-                    <li style="float: right;"><a href="teaching">Teaching</a></li>
-                    <li style="float: right;"><a href="research">Research</a></li>
-                    <li style="float: right;"><a href="group">Group</a></li>
-                    <li style="float: right;"><a href="index">About</a></li>
-                </div>
-            </div>
-        </div>
-    </div>
-
-  
-
-    <div class="page">
-
-        <div class="index-left-logo">
-             <img src="files/group-logo.png" alt="Alloy Design & Phase Transformations logo">
-        </div>
-
-        <h3>About</h3>
-            <div class="grid-container">
-                <div class="item">
-                    <a>
-                        <div class="topic_content">
-                            Welcome to the <strong>Alloy Design & Phase Transformations Research Group</strong>. We explore the fundamental mechanisms governing atomic movement and rearrangement in solids under the influence of composition, stress, and temperature, unlocking transformative changes in microstructure and material behaviour. Combining chemistry and process design with advanced characterisation and mechanical testing, we link microstructural evolution to real-world performance. We also harness the power of machine learning to accelerate alloy discovery and optimisation, bridging data science with materials engineering. Our mission is to create reliable, high-performance alloys that push the boundaries of what's possible in modern materials science.
-
-                            
-                        </div>
-                    </a>
-                </div>
-            </div>
-
-
-
-            <!-- 🔬 Advanced Research Showcase -->
-
-
-            <div class="research-carousel">
-
-            <h3>Research Highlights</h3>
-
-            <div class="carousel-wrapper"> 
-
-    <div class="carousel-track">
-
-        <!-- Slide 1 -->
-        <div class="carousel-slide">
-            <img src="./carousel_slide/Eurofer97.png"> 
-            <div class="carousel-caption">
-                <h2>Radiation Hardening Effects on Eurofer97 Steel</h2>
-                <p>Advanced machine learning analysis of radiation hardening in reduced-activation ferritic/martensitic steels. <i>Comput. Mater. Sci. 251 (2025) 113773</i></p>
-            </div>
-        </div>
-
-        <!-- Slide 2 -->
-        <div class="carousel-slide">
-            <img src="./carousel_slide/DBTT.png">
-            <div class="carousel-caption">
-                <h2>Effect of Cr on DBTT in Eurofer97 steels across different temperatures</h2>
-                <p>A Data-driven machine learning model for radiation-induced DBTT shifts in RAFM steels. <i>J. Nucl. Mater. 615 (2025) 155984</i></p>
-            </div>
-        </div>
-
-        <!-- Slide 3 -->
-        <div class="carousel-slide">
-            <img src="./carousel_slide/Ms_element.png">
-            <div class="carousel-caption">
-                <h2>Sensitivity analysis showing how variations in individual alloying element concentrations (wt%) influence the predicted M<sub>s</sub>.</h2>
-                <p>Physically- and Knowledge-Informed deep learning for robust prediction of martensite start temperature in steels. <i>Mater. Today Commun. 49 (2025) 113743</i></p>
-            </div>
-        </div>
-
-
-
-        <!-- Slide 4 -->
-        <div class="carousel-slide">
-            <img src="./carousel_slide/creep_rupture_strength_austenite.png">
-            <div class="carousel-caption">
-                <h2>Development progress of austenitic steels, the numbers in parentheses indicate the creep rupture strength at 700&deg;C for 100,000 h</h2>
-                <p>A review on thermal expansion control in Fe-Ni-Cr austenitic alloys: From Invar effect to advanced power systems. <i>Mater. Today Commun. 50C (2025) 114365</i></p>
-            </div>
-        </div>
-
-
-
-        <!-- Slide 5 -->
-        <div class="carousel-slide">
-            <video muted autoplay loop playsinline>
-                <source src="test.mp4" type="video/mp4">
-            </video>
-            <div class="carousel-caption">
-                <h2>Live Transformation</h2>
-                <p>Real-time phase transformation</p>
-            </div>
-        </div>
-
-    </div>
-
-    <!-- ✅ DOTS GO HERE -->
-    <div class="carousel-dots">
-        <span class="dot active"></span>
-        <span class="dot"></span>
-        <span class="dot"></span>
-        <span class="dot"></span>
-        <span class="dot"></span>
-    </div>
-
-    <!-- Arrows -->
-
-    <button class="carousel-btn prev"><span class="arrow">&#8592;</span></button>
-    <button class="carousel-btn next"><span class="arrow">&#8594;</span></button>
-
-    <!-- <button class="carousel-btn prev">&#10094;</button>
-    <button class="carousel-btn next">&#10095;</button>-->
-
-           </div>
-       </a>
-</div>
-
-
-
-
-
-
-            
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-    <!-- Ph.D. Thesis Resources Section -->
-    <div style="text-align: center; margin-top: 30px; font-weight: bold; color: #555;">
-     Ph.D. Thesis Resources
-     </div>
-
-
-    <div class="links" style="display: flex; justify-content: space-between; margin-top: 20px;">
-             <ul style="list-style: none; padding: 0; margin: 0;">
-                 <li>
-                     <a href="phd_thesis_preparation">Ph.D. Thesis Preparation Guidelines</a>
-                 </li>
-                 <li>
-                     <a href="phd_thesis_timetable">Ph.D. Thesis Timetable</a>
-                 </li>
-
-             </ul>
-         
-             <ul style="list-style: none; padding: 0; margin: 0;">
-                 <li>
-                    <a href="Thesis_Writing_Toolbox.zip">Ph.D. Thesis Writing Toolbox</a>
-                 </li>
-                 <li>
-                     <a href="Examples_of_successful_theses.html">Examples of Successful Theses</a>
-                 </li>
-
-
-            </ul>
-
-        </div>
-
-
-          
-          <!-- Materials & Processes Section -->
-          <div style="text-align: center; margin-top: 30px; font-weight: bold; color: #555;">
-            Materials & Processes
-          </div>
-
-          <div class="links" style="display: flex; justify-content: space-between; margin-top: 20px;">
-             <ul style="list-style: none; padding: 0; margin: 0;">
-            <li>
-              <a href="steel_making_package/steel_making">Steel Alloy-Making Process</a>
-            </li>
-          </ul>
-
-
-          <ul style="list-style: none; padding: 0; margin: 0;">
-                 <li>
-                    <a href="Prediction_of_Martensite_Start_Temperature">Martensite Start Temperature M<sub>s</sub></em> Predictor</a>
-                 </li>
-         </div>
-
-
-
-
-
-
-
-
-
-
-    
-
-
-
-
-
-
-
-
-
-
-        
-
-
-
-
-
-
-    <div class="page">
-            <div class="item1">
-                <img src="SEM.png" style="width:100%;" alt="Image 3">
-                <div class="explanation">
-                            SEM of partial bainitic transformation, formed after transformation at 250&deg;C for 10 h (a) with NiAl. The arrow indicates the intragranular nucleation of bainite from the NiAl precipitates. (b) Without NiAl, nucleation is from the austenite grain boundaries.
-                </div>
-            </div>
-        </div>
-
-    <div class="page">
-            <div class="item1">
-                <img src="TEM.png" style="width:100%;" alt="Image 3">
-                <div class="explanation">
-                             STEM bright field images of the transformed alloy. Microstructure of an interrupted bainitic transformation at 250&deg;C for (a) 10 h. (b) 50 h, (b) shows the the nucleation of bainite from the NiAl precipitates where the bainite is seen to grow into many directions.
-                </div>
-            </div>
-        </div>
-
-
-
-
-
-
-
-
-
-    <div class="page">
-        <div class="container">
-            <div class="item">
-                <img src="IPF-Z-with1.png" style="width:100%;" alt="Image 1">
-                   <div class="explanation">
-                             EBSD orientation image, sample transformed isothermally at 250&deg;C for 150 h followed by cooling to ambient temperature. Bainite nucleated from NiAl promotes a more chaotic and finer bainite structure. 
-                         </div> 
-                    </div>
-
-            <div class="item">
-                <img src="IPF-Z-without1.png" style="width:100%;" alt="Image 2">
-                <div class="explanation">
-                             EBSD orientation image, sample transformed isothermally at 250&deg;C for 150 h followed by cooling to ambient temperature. Grain boundary nucleated bainite.
-                         </div>
-                   </div>
-             </div>
-
-
-
-
-
-
-
-
-
-            <div class="item">
-                <img src="Pole-figures.png" style="width:100%;" alt="Image 3">
-                <div class="explanation">Pole figures from a parent austenite grain, (a and b) {100}&gamma; pole figure, (c and d) corresponding {100}&alpha; pole figure, more variants within the austenite grain (c).
-                </div>
-            </div>
-        </div>
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-<div class="page">
-        <div class="container">
-            <div class="item">
-                    <video controls
-                    <source src="test.mp4" style="width:100%;" stype="video/mp4">  
-                        */ I can use <!video controls width="640" height="360"> to specify width and height but not good */
-                    Your browser does not support the video tag.
-                </video>
-                <div class="explanation">Explanation for Video 1</div>
-            </div>
-            <div class="item">
-                    <video controls 
-                    <source src="test.mp4" style="width:100%;" type="video/mp4">
-                    Your browser does not support the video tag.
-                </video>
-                <div class="explanation">Explanation for Video 2</div>
-            </div>
-        </div>
-
-
-
-
-
-
-
-    <h1>My Video</h1>
-                        <video controls width="640" height="360">
-                       <source src="test.mp4" type="video/mp4">
-                       Your browser does not support the video tag.
-                      </video>
-          
-
-
-
-
-
-
-
-    <!-- Google Tag Manager (noscript) -->
+<!-- Google Tag Manager (noscript) -->
 <noscript><iframe src="https://www.googletagmanager.com/ns.html?id=GTM-TT2JC483"
 height="0" width="0" style="display:none;visibility:hidden"></iframe></noscript>
 <!-- End Google Tag Manager (noscript) -->
+<a class="skip" href="#main">Skip to content</a>
+<header class="site-header">
+  <div class="header-inner">
+    <a class="brand" href="index">
+      <img src="files/Favicon.png" alt="" width="38" height="42">
+      <span><strong>Alloy Design &amp; Phase Transformations</strong><small>Research Group</small></span>
+    </a>
+    <button class="nav-toggle" type="button" aria-expanded="false">Menu</button>
+    <nav class="site-nav" aria-label="Main"><ul>
+      <li><a href="index" aria-current="page">About</a></li>
+      <li><a href="group">Group</a></li>
+      <li><a href="research">Research</a></li>
+      <li><a href="teaching">Teaching</a></li>
+      <li><a href="equipment">Equipment</a></li>
+      <li><a href="photographs">Photographs</a></li>
+    </ul></nav>
+  </div>
+</header>
+<main id="main">
+<section class="band hero">
+  <div class="wrap hero-grid">
+    <div>
+      <h1>Alloy Design &amp; Phase Transformations Research Group</h1>
+      <p>Welcome to the <strong>Alloy Design & Phase Transformations Research Group</strong>. We explore the fundamental mechanisms governing atomic movement and rearrangement in solids under the influence of composition, stress, and temperature, unlocking transformative changes in microstructure and material behaviour. Combining chemistry and process design with advanced characterisation and mechanical testing, we link microstructural evolution to real-world performance. We also harness the power of machine learning to accelerate alloy discovery and optimisation, bridging data science with materials engineering. Our mission is to create reliable, high-performance alloys that push the boundaries of what's possible in modern materials science.</p>
+      <div class="actions">
+        <a class="btn primary" href="research">Research</a>
+        <a class="btn" href="group">Group</a>
+      </div>
+    </div>
+    <figure class="hero-mark"><img src="files/group-logo.png" alt="Alloy Design &amp; Phase Transformations logo" width="1024" height="1202"></figure>
+  </div>
+</section>
 
+<section class="section wrap">
+  <h2 class="title">Research Highlights</h2>
+  <div class="carousel">
+    <div class="carousel-view"><div class="carousel-track">
+      <figure class="slide">
+        <div class="slide-media"><img src="carousel_slide/Eurofer97.png" alt="Radiation Hardening Effects on Eurofer97 Steel"></div>
+        <figcaption><h3>Radiation Hardening Effects on Eurofer97 Steel</h3><p>Advanced machine learning analysis of radiation hardening in reduced-activation ferritic/martensitic steels.</p><cite>Comput. Mater. Sci. 251 (2025) 113773</cite></figcaption>
+      </figure>
+      <figure class="slide">
+        <div class="slide-media"><img src="carousel_slide/DBTT.png" alt="Effect of Cr on DBTT in Eurofer97 steels across different temperatures"></div>
+        <figcaption><h3>Effect of Cr on DBTT in Eurofer97 steels across different temperatures</h3><p>A Data-driven machine learning model for radiation-induced DBTT shifts in RAFM steels.</p><cite>J. Nucl. Mater. 615 (2025) 155984</cite></figcaption>
+      </figure>
+      <figure class="slide">
+        <div class="slide-media"><img src="carousel_slide/Ms_element.png" alt="Sensitivity analysis showing how variations in individual alloying element concentrations (wt%) influence the predicted Ms."></div>
+        <figcaption><h3>Sensitivity analysis showing how variations in individual alloying element concentrations (wt%) influence the predicted M<sub>s</sub>.</h3><p>Physically- and Knowledge-Informed deep learning for robust prediction of martensite start temperature in steels.</p><cite>Mater. Today Commun. 49 (2025) 113743</cite></figcaption>
+      </figure>
+      <figure class="slide">
+        <div class="slide-media"><img src="carousel_slide/creep_rupture_strength_austenite.png" alt="Development progress of austenitic steels, the numbers in parentheses indicate the creep rupture strength at 700&deg;C for 100,000 h"></div>
+        <figcaption><h3>Development progress of austenitic steels, the numbers in parentheses indicate the creep rupture strength at 700&deg;C for 100,000 h</h3><p>A review on thermal expansion control in Fe-Ni-Cr austenitic alloys: From Invar effect to advanced power systems.</p><cite>Mater. Today Commun. 50C (2025) 114365</cite></figcaption>
+      </figure>
+      <figure class="slide">
+        <div class="slide-media"><video muted loop playsinline preload="metadata" aria-label="Live Transformation"><source src="test.mp4" type="video/mp4"></video></div>
+        <figcaption><h3>Live Transformation</h3><p>Real-time phase transformation</p></figcaption>
+      </figure>
+    </div></div>
+    <div class="carousel-controls">
+      <div class="carousel-dots"><button type="button" aria-label="Highlight 1"></button><button type="button" aria-label="Highlight 2"></button><button type="button" aria-label="Highlight 3"></button><button type="button" aria-label="Highlight 4"></button><button type="button" aria-label="Highlight 5"></button></div>
+      <div class="arrows"><button type="button" data-prev aria-label="Previous highlight">←</button><button type="button" data-next aria-label="Next highlight">→</button></div>
+    </div>
+  </div>
+</section>
+
+<section class="section wrap link-groups">
+  <div>
+    <h2 class="title">Ph.D. Thesis Resources</h2>
+    <ul class="link-list">
+      <li><a href="phd_thesis_preparation">Ph.D. Thesis Preparation Guidelines</a></li>
+      <li><a href="phd_thesis_timetable">Ph.D. Thesis Timetable</a></li>
+      <li><a href="Thesis_Writing_Toolbox.zip">Ph.D. Thesis Writing Toolbox</a></li>
+    </ul>
+  </div>
+  <div>
+    <h2 class="title">Materials &amp; Processes</h2>
+    <ul class="link-list">
+      <li><a href="steel_making_package/steel_making">Steel Alloy-Making Process</a></li>
+      <li><a href="Prediction_of_Martensite_Start_Temperature"><span>Martensite Start Temperature M<sub>s</sub> Predictor</span></a></li>
+    </ul>
+  </div>
+</section>
+
+<section class="section wrap" aria-labelledby="micro">
+  <h2 id="micro" class="visually-hidden">Microstructures</h2>
+  <div class="figures">
+      <figure>
+        <a class="zoom" href="SEM.png"><img src="SEM.png" alt="SEM of partial bainitic transformation, formed after transformation at 250&deg;C for 10 h (a) with NiAl" loading="lazy"></a>
+        <figcaption>SEM of partial bainitic transformation, formed after transformation at 250&deg;C for 10 h (a) with NiAl. The arrow indicates the intragranular nucleation of bainite from the NiAl precipitates. (b) Without NiAl, nucleation is from the austenite grain boundaries.</figcaption>
+      </figure>
+      <figure>
+        <a class="zoom" href="TEM.png"><img src="TEM.png" alt="STEM bright field images of the transformed alloy" loading="lazy"></a>
+        <figcaption>STEM bright field images of the transformed alloy. Microstructure of an interrupted bainitic transformation at 250&deg;C for (a) 10 h. (b) 50 h, (b) shows the the nucleation of bainite from the NiAl precipitates where the bainite is seen to grow into many directions.</figcaption>
+      </figure>
+      <figure>
+        <a class="zoom" href="IPF-Z-with1.png"><img src="IPF-Z-with1.png" alt="EBSD orientation image, sample transformed isothermally at 250&deg;C for 150 h followed by cooling to ambient temperature" loading="lazy"></a>
+        <figcaption>EBSD orientation image, sample transformed isothermally at 250&deg;C for 150 h followed by cooling to ambient temperature. Bainite nucleated from NiAl promotes a more chaotic and finer bainite structure.</figcaption>
+      </figure>
+      <figure>
+        <a class="zoom" href="IPF-Z-without1.png"><img src="IPF-Z-without1.png" alt="EBSD orientation image, sample transformed isothermally at 250&deg;C for 150 h followed by cooling to ambient temperature" loading="lazy"></a>
+        <figcaption>EBSD orientation image, sample transformed isothermally at 250&deg;C for 150 h followed by cooling to ambient temperature. Grain boundary nucleated bainite.</figcaption>
+      </figure>
+      <figure class="wide">
+        <a class="zoom" href="Pole-figures.png"><img src="Pole-figures.png" alt="Pole figures from a parent austenite grain, (a and b) {100}&gamma; pole figure, (c and d) corresponding {100}&alpha; pole figure, more variants within the austenite grain (c)" loading="lazy"></a>
+        <figcaption>Pole figures from a parent austenite grain, (a and b) {100}&gamma; pole figure, (c and d) corresponding {100}&alpha; pole figure, more variants within the austenite grain (c).</figcaption>
+      </figure>
+  </div>
+</section>
+</main>
+<footer class="site-footer">
+  <div class="wrap">
+    <strong>Alloy Design &amp; Phase Transformations Research Group</strong>
+    <ul><li><a href="index">About</a></li><li><a href="group">Group</a></li><li><a href="research">Research</a></li><li><a href="teaching">Teaching</a></li><li><a href="equipment">Equipment</a></li><li><a href="photographs">Photographs</a></li></ul>
+  </div>
+</footer>
 </body>
+</html>

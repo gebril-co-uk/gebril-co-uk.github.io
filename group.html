@@ -1,1017 +1,216 @@
+<!DOCTYPE html>
+<html lang="en-GB">
 <head>
-    <title>
-        Group | Alloy Design & Phase Transformations Research Group
-    </title>
-    <link rel="icon" type="image/png" href="https://gebril.co.uk/files/Favicon.png"/>
-    <meta name="description" content="Gebril's Group">
-    <meta charset="UTF-8">
-    <link rel="stylesheet" href="styles/shared.css">
-    <link rel="stylesheet" href="styles/index.css">
-    <link rel="stylesheet" href="styles/navbar.css">
-    <link rel="preconnect" href="https://fonts.googleapis.com">
-    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/4.7.0/css/font-awesome.min.css">
-    <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Quicksand:wght@300;400;500;600;700&display=swap">
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Group | Alloy Design & Phase Transformations Research Group</title>
+  <meta name="description" content="The Alloy Design & Phase Transformations Research Group investigates atomic-scale mechanisms in materials, combining chemistry, mechanical testing, and machine learning to design advanced, high-performance alloys.">
+  <link rel="icon" type="image/png" href="files/Favicon.png">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Archivo:wdth,wght@100..125,500..750&family=IBM+Plex+Mono:wght@400;500&family=IBM+Plex+Sans:wght@400;500;600&display=swap">
+  <link rel="stylesheet" href="styles/site.css">
+  <script>document.documentElement.classList.add('js')</script>
+  <script src="js/site.js" defer></script>
 </head>
-
-<style>
-    .topic_content {
-        max-height: 350px; /* Adjust as needed */
-        overflow: hidden;
-        text-align: justify;
-        gap: 5px; /* Adjust as needed */ /* or use  line-height: 1.5; */
-        flex: 1; /* Added to make it take the remaining space */
-    }
-
-    .grid-container > div {
-        background-color: rgb(245, 245, 245);
-        border: 1px solid rgb(210, 210, 210);
-        font-size: 18px; /* Corrected the unit for font-size */
-        margin-bottom: 50px;
-        display: flex; /* Added flex display to align image and text */
-    }
-
-    .grid-container > div > a {
-        height: 100%;
-        width: 100%;
-        display: flex; /* Added flex display to align image and text */
-        text-decoration: none;
-    }
-
-    .item_image {
-        flex: 0 0 auto; /* Added to prevent image from growing */
-    }
-
-    .image {
-        object-fit: cover; /* Added to ensure the image covers the entire container same as  padding: 0px; */
-    }
-
-
-    .subheading {
-            display: flex;
-            align-items: center;
-            justify-content: space-between;
-            gap: 10px;
-            font-size: 1.2em;
-            font-weight: bold;
-            padding-right: 250px; /* Space on right for icons */
-           
-    }
-
-        .title {
-            font-size: 1em;
-            margin-top: 2px; /* Reduced space between name and title */
-    }
-
-        .contact-icons {
-            display: flex;
-            gap: 8px;
-            cursor: pointer;
-    }
-
-        /* Hover effect for WeChat: Turns green */
-            .contact-icons .fa-wechat:hover {
-                color: #32cd32; /* Green color for WeChat */
-    }
-
-
-            
-        /* Hover effect for Phone and Email: Turns blue */
-            .contact-icons .fa-phone:hover,
-            .contact-icons .fa-envelope:hover {
-                color: #1e90ff; /* Blue color for phone and email */
-    }
-
-
-
-        /* Active icon color */
-           .active,
-           .contact-icons i:hover { /* Hover and active color */
-            color: #007bff; /* Change to desired color */
-    }
-
-
-
-
-        /* Phone number display styling */
-        .contact-info {
-            display: none;
-            font-size: 1em;
-            color: #ff4500; /* Initial orange color */
-            transition: color 0.5s ease; /* Smooth color transition */
-    }
-
-        /* Green color for phone number after a delay */
-        .contact-info.active {
-            color: #32cd32 !important; /*  Force Green color */
-    }   
-
-
-
-
-        /* Initial orange color for WeChat ID */
-            #wechat-id {
-                color: #ff4500; /* Initial orange color */
-                transition: color 0.5s ease; /* Smooth color transition */
-    }
-            
-        /* Green color for WeChat ID after a delay */
-             #wechat-id.active {
-                 color: #32cd32 !important; /* Green color */
-     }
-
-
-
-
-
-
-
-     html {
-    scroll-behavior: smooth;
-}
-
-.group-layout {
-    display: block;
-    
-}
-
-
-
-.group-nav {
-    position: fixed;
-    top: 90px;
-    left: calc(50% - 690px); /* aligns to left of content */
-    width: 220px;
-    /*background: #f7f7f7;  */
-    /* border: 1px solid #ddd; */
-    padding: 20px 18px;
-    background: #f8fafc;
-    border-left: 4px solid #009bff;
-    border-radius: 6px;
-    box-shadow: 0 8px 20px rgba(0,0,0,0.08);
-    z-index: 1000;
-
-}
-
-@media (max-width: 1300px) {
-    .group-nav {
-        display: none;
-    }
-}
-
-
-
-
-
-.group-nav ul {
-    list-style: none;
-    padding: 0;
-    margin: 0;
-}
-
-.group-nav li {
-    margin-bottom: 15px;
-}
-
-.group-nav a {
-    display: block;
-    padding: 8px 12px;
-    font-weight: 600;
-    font-size: 0.95em;
-    color: #1f4e79;
-    border-radius: 4px;
-    transition: all 0.25s ease;
-}
-
-.group-nav a:hover {
-    background: rgba(31, 78, 121, 0.1);
-    padding-left: 16px;
-    color: #007bff;
-}
-
-
-
-/*.group-nav a {
-    text-decoration: none;
-    font-weight: 600;
-    color: #333;
-}
-
-.group-nav a:hover {
-    color: #007bff;
-} */
-
-.group-content {
-    flex: 1;
-}
-
-.group-section {
-    margin-top: 50px;
-    margin-bottom: 20px;
-    padding-bottom: 0px;
-
-    font-size: 1.2em;
-    font-weight: 600;
-    color: #2c3aa0;
-    
-}
-
-.home_item + .group-section {
-    margin-top: 5px;   /* reduce space after last member */
-}
-
-</style>
-
-
-
-
-
-
 <body>
-    <div class="nav" id="navbar">
-        <div class="innernav">
-            <div class="navtext">
-
-                <div class="logo">
-                    <li style="float: left;"><a href="index">Alloy Design & Phase Transformations Research Group</a></li>
-                </div>
-
-                <div class="navlinks">
-                    <li style="float: right;"><a href="photographs">Photographs</a></li>
-                    <li style="float: right;"><a href="equipment">Equipment</a></li>
-                    <li style="float: right;"><a href="teaching">Teaching</a></li>
-                    <li style="float: right;"><a href="research">Research</a></li>
-                    <li style="float: right;"><a href="group">Group</a></li>
-                    <li style="float: right;"><a href="index">About</a></li>
-                </div>
+<a class="skip" href="#main">Skip to content</a>
+<header class="site-header">
+  <div class="header-inner">
+    <a class="brand" href="index">
+      <img src="files/Favicon.png" alt="" width="38" height="42">
+      <span><strong>Alloy Design &amp; Phase Transformations</strong><small>Research Group</small></span>
+    </a>
+    <button class="nav-toggle" type="button" aria-expanded="false">Menu</button>
+    <nav class="site-nav" aria-label="Main"><ul>
+      <li><a href="index">About</a></li>
+      <li><a href="group" aria-current="page">Group</a></li>
+      <li><a href="research">Research</a></li>
+      <li><a href="teaching">Teaching</a></li>
+      <li><a href="equipment">Equipment</a></li>
+      <li><a href="photographs">Photographs</a></li>
+    </ul></nav>
+  </div>
+</header>
+<main id="main">
+<div class="band page-head"><div class="wrap">
+  <h1>Group Members</h1>
+</div></div>
+<div class="section wrap with-index">
+  <nav class="side-index" aria-label="Sections"><ul>
+    <li><a href="#staff">Academic Staff</a></li>
+    <li><a href="#phd">Ph.D. Research Students</a></li>
+    <li><a href="#internship">Research Interns, Short Projects</a></li>
+  </ul></nav>
+  <div>
+    <section class="block" id="staff">
+      <h2 class="title">Academic Staff</h2>
+        <article class="person">
+          <img class="portrait" src="files/profile.jpg" alt="Gebril El-Fallah" loading="lazy">
+          <div>
+            <h3>Gebril El-Fallah</h3>
+            <p class="role">Lecturer in Mechanical and Materials Engineering</p>
+            <p class="bio">Gebril El-Fallah was appointed as Lecturer in the Mechanics of Materials Group within the University of Leicester's School of Engineering in early 2022. Before arriving in Leicester, Gebril completed a bachelor's degree in Mechanical Engineering (2013) and a master's degree in Nuclear Engineering from Imperial College London (2015) followed by a PhD at University of Cambridge (2019), where he worked in the Phase Transformations and Complex Properties research group. He was a Research Associate in Cambridge for one year following his PhD, a Teaching Fellow and a Director of Studies at Wolfson College, Cambridge. Gebril also holds a Fellowship of the Higher Education Academy (FHEA).</p>
+            <div class="contacts">
+              <a class="btn" href="mailto:gmae2@leicester.ac.uk">Email</a>
+              <button class="btn" type="button" data-reveal="phone-gebril" aria-expanded="false">Phone</button>
+              <button class="btn" type="button" data-reveal="wechat-gebril" aria-expanded="false">WeChat</button>
             </div>
-        </div>
-    </div>
-
-    <div class="page">
-
-
-
-    <h3>Group Members</h3>
-
-
-    <div class="group-layout">
-     
-         <div class="group-nav">
-             <ul>
-                 <li><a href="#staff">Academic Staff</a></li>
-                 <li><a href="#phd">Ph.D. Research Students</a></li>
-                 <li><a href="#msc">Master of Philosophy Research Students</a></li>
-                 <li><a href="#internship">Research Interns, Short Projects</a></li>
-             </ul>
-         </div>
-     
-        <div class="group-content">
-             <!-- ALL your existing group content goes here -->
-         
-     
-        
-
-
-         <!-- ================= STAFF ================= -->
-         <h2 id="staff" class="group-section">Academic Staff</h2>
-
-
-        <!-- Member: Gebril El-Fallah -->
-        <div class="subheading">
-            Gebril El-Fallah
-            <div class="contact-icons">
-                <!-- Email icon opens the default email client -->
-                <a href="mailto:gmae2@leicester.ac.uk" title="Email Gebril" onclick="toggleIconColor(this)">
-                    <i class="fa fa-envelope"></i>
-                </a>
-                <!-- Phone icon toggles display of phone number and changes color -->
-                <i class="fa fa-phone" onclick="togglePhoneNumber('contact-geb', this)" title="Show Phone Number"></i>
-
-                <!-- WeChat Icon -->
-                <i class="fa fa-wechat" onclick="toggleWeChat('wechat-geb', this)" title="WeChat"></i>
+            <div class="reveal" id="phone-gebril" hidden>Phone: <a href="tel:+441162525659">+44 01162525659</a></div>
+            <div class="reveal" id="wechat-gebril" hidden><img src="files/WeChat-QR-Code/WeChat-Gebril.JPG" alt="WeChat QR code for Gebril El-Fallah" loading="lazy">WeChat ID: Gebril_El-Fallah</div>
+          </div>
+        </article>
+    </section>
+    <section class="block" id="phd">
+      <h2 class="title">Ph.D. Research Students</h2>
+        <article class="person">
+          <img class="portrait" src="files/Pengxin.jpg" alt="Pengxin Wang" loading="lazy">
+          <div>
+            <h3>Pengxin Wang</h3>
+            <p class="role">PhD Student &mdash; 2023</p>
+            <p class="bio">Wang Pengxin graduated from the Institute of New Materials Technology at Beijing University of Science and Technology in 2022. His research direction was corrosion continuous monitoring and big data technology. From 2022 to 2023, he worked at NISCO New Materials Research Institute, focusing on machine learning-based prediction of the mechanical properties of steel. In 2023, he began studying for a PhD at the University of Leicester with a research focus on designing bainitic reduced-activation steels for fusion applications.</p>
+            <div class="contacts">
+              <a class="btn" href="mailto:pxw1@leicester.ac.uk">Email</a>
+              <button class="btn" type="button" data-reveal="phone-pengxin" aria-expanded="false">Phone</button>
+              <button class="btn" type="button" data-reveal="wechat-pengxin" aria-expanded="false">WeChat</button>
             </div>
-        </div>
-        <div class="title">Lecturer in Mechanical and Materials Engineering</div>
-
-        <div id="contact-geb" class="contact-info" style="display: none;">
-            Phone: +44 01162525659
-        </div>
-
-        <div id="wechat-geb" class="contact-info">
-            <!-- Replace with actual QR code or WeChat ID -->
-            <img src="files/WeChat-QR-Code/WeChat-Gebril.JPG" alt="WeChat QR Code" style="width: 200px;" />
-            <p id="wechat-id" style="margin-top: 5px;">WeChat ID: Gebril_El-Fallah</p>
-            <!-- Alternatively, display WeChat ID -->
-            <!-- WeChat ID: Gebril_El-Fallah -->
-        </div>
-
-        <div class="home_item">
-            <div class="grid-container profile">
-
-                <div class="item1">
-                    <a>
-                        <div class="topic_content">
-                            Gebril El-Fallah was appointed as Lecturer in the Mechanics of Materials Group within
-                            the University of Leicester's School of Engineering in early 2022. Before arriving
-                            in Leicester, Gebril completed a bachelor's degree in Mechanical Engineering (2013)
-                            and a master's degree in Nuclear Engineering from Imperial College London (2015) followed
-                            by a PhD at University of Cambridge (2019), where he worked in the Phase Transformations
-                            and Complex Properties research group. He was a Research Associate in Cambridge for one
-                            year following his PhD, a Teaching Fellow and a Director of Studies at Wolfson College,
-                            Cambridge. Gebril also holds a Fellowship of the Higher Education Academy (FHEA).
-                        </div>
-                    </a>
-                </div>
-
-                <div class="item_image">
-                    <div class="image">
-                        <img src="files/profile.jpg" style="width:100%;" />
-                    </div>
-                </div>
-
+            <div class="reveal" id="phone-pengxin" hidden>Phone: <a href="tel:+447733921693">+44 07733921693</a></div>
+            <div class="reveal" id="wechat-pengxin" hidden><img src="files/WeChat-QR-Code/WeChat-Pengxin.JPG" alt="WeChat QR code for Pengxin Wang" loading="lazy">WeChat ID: PengxinWang0501</div>
+          </div>
+        </article>
+        <article class="person">
+          <img class="portrait" src="files/Yian_Lin.jpg" alt="Yian Lin" loading="lazy">
+          <div>
+            <h3>Yian Lin</h3>
+            <p class="role">PhD Student &mdash; 2024</p>
+            <p class="bio">Yian Lin graduated with first-class honors in his bachelor's degree in Materials Science and Engineering (2021) and achieved distinction in his master's degree in Materials and Chemical Engineering (2024), both from Xi'an Jiaotong University. His master's research focused on repairing Ni-based single crystal superalloys using electron beam powder bed fusion technology. In 2024, Yian began his PhD studies at the University of Leicester, where he is investigating the modelling and simulation of novel austenitic stainless steels for power plants, aiming to improve the materials' performance and durability under extreme conditions.</p>
+            <div class="contacts">
+              <a class="btn" href="mailto:yl837@leicester.ac.uk">Email</a>
+              <button class="btn" type="button" data-reveal="phone-yian" aria-expanded="false">Phone</button>
+              <button class="btn" type="button" data-reveal="wechat-yian" aria-expanded="false">WeChat</button>
             </div>
-        </div>
-
-
-
-
-
-
-
-        <!-- ================= PhD Students ================= -->
-        <h2 id="phd" class="group-section">Ph.D. Research Students</h2>
-
-
-        <!-- Member: Pengxin Wang -->
-        <div class="subheading">
-            Pengxin Wang
-            <div class="contact-icons">
-                <!-- Email icon opens the default email client -->
-                <a href="mailto:pxw1@leicester.ac.uk" title="Email Pengxin" onclick="toggleIconColor(this)">
-                    <i class="fa fa-envelope"></i>
-                </a>
-                <!-- Phone icon toggles display of phone number and changes color -->
-                <i class="fa fa-phone" onclick="togglePhoneNumber('contact-Pengxin', this)" title="Show Phone Number"></i>
-
-                <!-- WeChat Icon -->
-                <i class="fa fa-wechat" onclick="toggleWeChat('wechat-Pengxin', this)" title="WeChat"></i>
+            <div class="reveal" id="phone-yian" hidden>Phone: <a href="tel:+447776993824">+44 07776993824</a></div>
+            <div class="reveal" id="wechat-yian" hidden><img src="files/WeChat-QR-Code/WeChat-Yian.JPG" alt="WeChat QR code for Yian Lin" loading="lazy">WeChat ID: lya2010106203</div>
+          </div>
+        </article>
+        <article class="person">
+          <img class="portrait" src="files/Mingda_Tian.jpg" alt="Mingda Tian" loading="lazy">
+          <div>
+            <h3>Mingda Tian</h3>
+            <p class="role">PhD Student &mdash; 2024</p>
+            <p class="bio">Mingda Tian started his career in 2020 as an architect at Yang Ying Studio, part of the Hunan Province Design Institute, where he focused on architectural material analysis. After earning a Master's degree in Architecture from Cardiff University in 2022, he worked as an Overseas Project Analyst at China State Construction Fifth Engineering Division, specialising in the feasibility analysis of steel structure applications. In 2024, Mingda began his PhD at the University of Leicester, concentrating on the design of niobium microalloyed steels for railway applications, with the goal of optimising the mechanical performance and enhancing the microstructural stability of steels used in critical railway components.</p>
+            <div class="contacts">
+              <a class="btn" href="mailto:mt519@leicester.ac.uk">Email</a>
+              <button class="btn" type="button" data-reveal="phone-mingda" aria-expanded="false">Phone</button>
+              <button class="btn" type="button" data-reveal="wechat-mingda" aria-expanded="false">WeChat</button>
             </div>
-        </div>
-        <div class="title">PhD Student &mdash; 2023</div>
-
-        <div id="contact-Pengxin" class="contact-info" style="display: none;">
-            Phone: +44 07733921693
-        </div>
-
-        <div id="wechat-Pengxin" class="contact-info">
-            <!-- Replace with actual QR code or WeChat ID -->
-            <img src="files/WeChat-QR-Code/WeChat-Pengxin.JPG" alt="WeChat QR Code" style="width: 200px;" />
-            <p id="wechat-id" style="margin-top: 5px;">WeChat ID: PengxinWang0501</p>  
-        </div>
-
-        <div class="home_item">
-            <div class="grid-container profile">
-
-                <div class="item1">
-                    <a>
-                        <div class="topic_content">
-                            Wang Pengxin graduated from the Institute of New Materials Technology at Beijing University of Science and Technology in 2022. His research direction was corrosion continuous monitoring and big data technology. From 2022 to 2023, he worked at NISCO New Materials Research Institute, focusing on machine learning-based prediction of the mechanical properties of steel. In 2023, he began studying for a PhD at the University of Leicester with a research focus on designing bainitic reduced-activation steels for fusion applications.
-                        </div>
-                    </a>
-                </div>
-
-                <div class="item_image">
-                    <div class="image">
-                        <img src="files/Pengxin.jpg" style="width:100%;" />
-                    </div>
-                </div>
-
+            <div class="reveal" id="phone-mingda" hidden>Phone: <a href="tel:+447742634989">+44 07742634989</a></div>
+            <div class="reveal" id="wechat-mingda" hidden><img src="files/WeChat-QR-Code/WeChat-Mingda.JPG" alt="WeChat QR code for Mingda Tian" loading="lazy">WeChat ID: terrace666</div>
+          </div>
+        </article>
+        <article class="person">
+          <img class="portrait" src="files/Shijie_Zhang.jpg" alt="Shijie Zhang" loading="lazy">
+          <div>
+            <h3>Shijie Zhang</h3>
+            <p class="role">PhD Student &mdash; 2024</p>
+            <p class="bio">Zhang Shijie graduated from the Leicester International Institute at Dalian University of Technology in 2024. Following his graduation, he embarked on a PhD at the University of Leicester, where his research focuses on Bainitic steels. His work is primarily aimed at improving the resistance of these materials to hydrogen embrittlement, a critical challenge in enhancing the performance of advanced steels in energy and infrastructure applications.</p>
+            <div class="contacts">
+              <a class="btn" href="mailto:sz295@leicester.ac.uk">Email</a>
+              <button class="btn" type="button" data-reveal="phone-shijie" aria-expanded="false">Phone</button>
+              <button class="btn" type="button" data-reveal="wechat-shijie" aria-expanded="false">WeChat</button>
             </div>
-        </div>
-
-
-
-
-        
-        <!-- Member: Yian Lin -->
-        <div class="subheading">
-            Yian Lin
-            <div class="contact-icons">
-                <a href="mailto:yl837@leicester.ac.uk" title="Email Yian" onclick="toggleIconColor(this)">
-                    <i class="fa fa-envelope"></i>
-                </a>
-                <i class="fa fa-phone" onclick="togglePhoneNumber('contact-Yian', this)" title="Show Phone Number"></i>
-
-                <!-- WeChat Icon -->
-                <i class="fa fa-wechat" onclick="toggleWeChat('wechat-Yian', this)" title="WeChat"></i>
-
+            <div class="reveal" id="phone-shijie" hidden>Phone: <a href="tel:+447536474745">+44 07536474745</a></div>
+            <div class="reveal" id="wechat-shijie" hidden><img src="files/WeChat-QR-Code/WeChat-Shijie.JPG" alt="WeChat QR code for Shijie Zhang" loading="lazy">WeChat ID: 15103851841</div>
+          </div>
+        </article>
+        <article class="person">
+          <img class="portrait" src="files/Badran_Salim.JPG" alt="Badran Salim" loading="lazy">
+          <div>
+            <h3>Badran Salim</h3>
+            <p class="role">PhD Student &mdash; 2024</p>
+            <p class="bio">Badran Salim holds a BSc in Mechanical Engineering (2003) and an MSc in Thermal Applied/Mechanical Engineering (2007) from Mosul University. He spent four years with LG and Samsung, specialising in air conditioning system design, installation, and maintenance. Since May 2010, he has been a faculty member in the Refrigeration and Air Conditioning Department at Northern Technical University. In 2024, Badran began his PhD at the University of Leicester, funded by the Higher Committee for Education Development (HCED) Iraqi Scholarship. His research, "Numerical Solutions for Heat Transfer in Grain Storage in Tropical Climates," investigates renewable energy-based methods to extend wheat storage life in silos while minimising fungal growth and preserving nutritional quality.</p>
+            <div class="contacts">
+              <a class="btn" href="mailto:bmss1@leicester.ac.uk">Email</a>
+              <button class="btn" type="button" data-reveal="phone-badran" aria-expanded="false">Phone</button>
             </div>
-        </div>
-        <div class="title">PhD Student &mdash; 2024</div>
-
-        <div id="contact-Yian" class="contact-info" style="display: none;">
-            Phone: +44 07776993824
-        </div>
-
-        <div id="wechat-Yian" class="contact-info">
-            <!-- Replace with actual QR code or WeChat ID -->
-            <img src="files/WeChat-QR-Code/WeChat-Yian.JPG" alt="WeChat QR Code" style="width: 200px;" />
-            <p id="wechat-id" style="margin-top: 5px;">WeChat ID: lya2010106203</p>  
-        </div>
-
-
-        <div class="home_item">
-            <div class="grid-container profile">
-
-                <div class="item1">
-                    <a>
-                        <div class="topic_content">
-                            Yian Lin graduated with first-class honors in his bachelor's degree in Materials Science and Engineering (2021) and achieved distinction in his master's degree in Materials and Chemical Engineering (2024), both from Xi'an Jiaotong University. His master's research focused on repairing Ni-based single crystal superalloys using electron beam powder bed fusion technology. In 2024, Yian began his PhD studies at the University of Leicester, where he is investigating the modelling and simulation of novel austenitic stainless steels for power plants, aiming to improve the materials' performance and durability under extreme conditions.
-                        </div>
-                    </a>
-                </div>
-
-                <div class="item_image">
-                    <div class="image">
-                        <img src="files/Yian_Lin.jpg" style="width:100%;" />
-                    </div>
-                </div>
-
+            <div class="reveal" id="phone-badran" hidden>Phone: <a href="tel:+44755737447">+44 755737447</a></div>
+          </div>
+        </article>
+        <article class="person">
+          <img class="portrait" src="files/Yuqi_Xie.JPG" alt="Yuqi Xie" loading="lazy">
+          <div>
+            <h3>Yuqi Xie</h3>
+            <p class="role">PhD Student &mdash; 2025</p>
+            <p class="bio">Xie Yuqi graduated in 2025 from the Leicester International Institute at Dalian University of Technology with a degree in Mechanical Engineering. In the same year, she began her PhD studies at the University of Leicester, funded by the China Scholarship Council (CSC). Her research, titled "Sustainable Alloys for Industrial Waste Management Applications," addresses the growing need for advanced materials in environmental remediation, chemical processing, and wastewater treatment. The project aims to develop high-resilience alloys capable of enduring extreme corrosive and mechanical stresses, conditions under which conventional materials like stainless steel often degrade. Aligned with global sustainability goals, the research integrates computational modelling, advanced metallurgy, and experimental validation to accelerate the design of next-generation alloys.</p>
+            <div class="contacts">
+              <a class="btn" href="mailto:yx238@leicester.ac.uk">Email</a>
+              <button class="btn" type="button" data-reveal="phone-yuqi" aria-expanded="false">Phone</button>
+              <button class="btn" type="button" data-reveal="wechat-yuqi" aria-expanded="false">WeChat</button>
             </div>
-        </div>
-
-
-        
-
-
-        <!-- Member: Mingda Tian -->
-        <div class="subheading">
-            Mingda Tian
-            <div class="contact-icons">
-                <a href="mailto:mt519@leicester.ac.uk" title="Email Mingda" onclick="toggleIconColor(this)">
-                    <i class="fa fa-envelope"></i>
-                </a>
-                <i class="fa fa-phone" onclick="togglePhoneNumber('contact-Mingda', this)" title="Show Phone Number"></i>
-
-                <!-- WeChat Icon -->
-                <i class="fa fa-wechat" onclick="toggleWeChat('wechat-Mingda', this)" title="WeChat"></i>
+            <div class="reveal" id="phone-yuqi" hidden>Phone: <a href="tel:+447423772355">+44 7423772355</a></div>
+            <div class="reveal" id="wechat-yuqi" hidden><img src="files/WeChat-QR-Code/WeChat-Yuqi.JPG" alt="WeChat QR code for Yuqi Xie" loading="lazy">WeChat ID: QiiiiToki7</div>
+          </div>
+        </article>
+        <article class="person">
+          <img class="portrait" src="files/Ali_Naas.jpg" alt="Ali Naas" loading="lazy">
+          <div>
+            <h3>Ali Naas</h3>
+            <p class="role">PhD Student &mdash; 2026</p>
+            <p class="bio">Ali Naas graduated with a First-Class Honours degree in Software Engineering from the University of Leicester in 2024. During his undergraduate studies, he developed a strong interest in applied research, with a particular focus on computer vision techniques and their real-world applications. In January 2026, Ali commenced his PhD at the University of Leicester. His doctoral research sits at the intersection of machine learning, materials science, and nuclear engineering, where he is investigating the use of data-driven and artificial intelligence methods to support the design and development of boron-enhanced, low-activation bainitic steels for fusion reactor applications. Through his work, Ali aims to contribute to the advancement of next-generation materials that enable safer, more efficient, and more sustainable fusion energy systems.</p>
+            <div class="contacts">
+              <a class="btn" href="mailto:an470@leicester.ac.uk">Email</a>
+              <button class="btn" type="button" data-reveal="phone-ali" aria-expanded="false">Phone</button>
             </div>
-        </div>
-        <div class="title">PhD Student &mdash; 2024</div>
-
-        <div id="contact-Mingda" class="contact-info" style="display: none;">
-            Phone: +44 07742634989 
-        </div>
-
-        <div id="wechat-Mingda" class="contact-info">
-            <!-- Replace with actual QR code or WeChat ID -->
-            <img src="files/WeChat-QR-Code/WeChat-Mingda.JPG" alt="WeChat QR Code" style="width: 200px;" />
-            <p id="wechat-id" style="margin-top: 5px;">WeChat ID: terrace666</p>  
-        </div>
-
-
-
-        <div class="home_item">
-            <div class="grid-container profile">
-
-                <div class="item1">
-                    <a>
-                        <div class="topic_content">
-                            Mingda Tian started his career in 2020 as an architect at Yang Ying Studio, part of the Hunan Province Design Institute, where he focused on architectural material analysis. After earning a Master's degree in Architecture from Cardiff University in 2022, he worked as an Overseas Project Analyst at China State Construction Fifth Engineering Division, specialising in the feasibility analysis of steel structure applications. In 2024, Mingda began his PhD at the University of Leicester, concentrating on the design of niobium microalloyed steels for railway applications, with the goal of optimising the mechanical performance and enhancing the microstructural stability of steels used in critical railway components.
-                        </div>
-                    </a>
-                </div>
-
-                <div class="item_image">
-                    <div class="image">
-                        <img src="files/Mingda_Tian.jpg" style="width:100%;" />
-                    </div>
-                </div>
-
+            <div class="reveal" id="phone-ali" hidden>Phone: <a href="tel:+447546569746">+44 7546569746</a></div>
+          </div>
+        </article>
+        <article class="person">
+          <img class="portrait" src="files/Peng_Peng.jpg" alt="Peng Peng" loading="lazy">
+          <div>
+            <h3>Peng Peng</h3>
+            <p class="role">PhD Student &mdash; 2026</p>
+            <p class="bio">Peng Peng holds a Bachelor’s degree in Environmental Ecological Engineering from Liaoning University (2019) and a Master’s degree in Environmental Science and Engineering from Dalian University of Technology (2025). She began her PhD at the University of Leicester in 2026, supported by the China Scholarship Council (CSC). Her research focuses on the design and microstructural optimisation of bainitic steels for high-temperature applications in harsh environments. She combines computational modelling, machine learning, materials processing and experimental characterisation to investigate how alloy composition and phase transformations influence microstructural evolution and mechanical performance. Her work aims to improve the strength and microstructural stability of these steels at elevated temperatures, while considering cost and environmental sustainability.</p>
+            <div class="contacts">
+              <a class="btn" href="mailto:pp396@leicester.ac.uk">Email</a>
+              <button class="btn" type="button" data-reveal="phone-peng" aria-expanded="false">Phone</button>
             </div>
-        </div>
-
-
-
-
-
-
-
-
-         <!-- Member: Shijie Zhang -->
-        <div class="subheading">
-            Shijie Zhang
-            <div class="contact-icons">
-                <a href="mailto:sz295@leicester.ac.uk" title="Email Shijie" onclick="toggleIconColor(this)">
-                    <i class="fa fa-envelope"></i>
-                </a>
-                <i class="fa fa-phone" onclick="togglePhoneNumber('contact-Shijie', this)" title="Show Phone Number"></i>
-
-                <!-- WeChat Icon -->
-                <i class="fa fa-wechat" onclick="toggleWeChat('wechat-Shijie', this)" title="WeChat"></i>
+            <div class="reveal" id="phone-peng" hidden>Phone: <a href="tel:+447887271780">+44 7887271780</a></div>
+          </div>
+        </article>
+    </section>
+    <section class="block" id="internship">
+      <h2 class="title">Research Interns, Short Projects</h2>
+        <article class="person">
+          <img class="portrait" src="files/Taoufik_Chaffake.jpg" alt="Taoufik Chaffake" loading="lazy">
+          <div>
+            <h3>Taoufik Chaffake</h3>
+            <p class="role">Visiting Research Student &mdash; 2026</p>
+            <p class="bio">Taoufik Chaffake is a second-year Master's student at SIGMA Clermont, a leading French engineering school, where he specialises in Mechanical Engineering with a focus on Structures and Materials. He distinguished himself early in his academic path, graduating from Lycée Charles Péguy with highest honours. He then completed two years of Classes Préparatoires aux Grandes Écoles (CPGE), a highly selective and demanding programme in advanced mathematics and physics, preparing students for France’s competitive engineering school entrance examinations. Taoufik is joining the University of Leicester as a Visiting Research Student, where he will contribute to research on the design, development, and characterisation of advanced metallic alloys, particularly for aerospace and nuclear fusion applications, with a focus on materials capable of performing under extreme conditions.</p>
+            <div class="contacts">
+              <a class="btn" href="mailto:tc360@leicester.ac.uk">Email</a>
             </div>
-        </div>
-        <div class="title">PhD Student &mdash; 2024</div>
-
-        <div id="contact-Shijie" class="contact-info" style="display: none;">
-            Phone: +44 07536474745
-        </div>
-
-        <div id="wechat-Shijie" class="contact-info">
-            <!-- Replace with actual QR code or WeChat ID -->
-            <img src="files/WeChat-QR-Code/WeChat-Shijie.JPG" alt="WeChat QR Code" style="width: 200px;" />
-            <p id="wechat-id" style="margin-top: 5px;">WeChat ID: 15103851841</p>  
-        </div>
-
-        
-
-        <div class="home_item">
-            <div class="grid-container profile">
-
-                <div class="item1">
-                    <a>
-                        <div class="topic_content">
-                            Zhang Shijie graduated from the Leicester International Institute at Dalian University of Technology in 2024. Following his graduation, he embarked on a PhD at the University of Leicester, where his research focuses on Bainitic steels. His work is primarily aimed at improving the resistance of these materials to hydrogen embrittlement, a critical challenge in enhancing the performance of advanced steels in energy and infrastructure applications.
-                        </div>
-                    </a>
-                </div>
-
-                <div class="item_image">
-                    <div class="image">
-                        <img src="files/Shijie_Zhang.jpg" style="width:100%;" />
-                    </div>
-                </div>
-
+          </div>
+        </article>
+        <article class="person">
+          <img class="portrait" src="files/Salaheddine_Bouhou.jpg" alt="Salaheddine Bouhou" loading="lazy">
+          <div>
+            <h3>Salaheddine Bouhou</h3>
+            <p class="role">Visiting Research Student &mdash; 2026</p>
+            <p class="bio">Salaheddine Bouhou is a second-year student at SIGMA Clermont in France, where he specialises in Mechanical Engineering with a focus on Structures and Materials. He completed two years of Classes Préparatoires aux Grandes Écoles (CPGE), where he built a strong foundation in advanced mathematics and physics. His interests lie in the mechanical behaviour of materials, with particular emphasis on high-temperature alloys. His current work investigates their response under extreme thermal and mechanical loading, supported by finite element analysis (FEA). He aims to better understand deformation mechanisms and performance limits in demanding environments, linking modelling with material behaviour.</p>
+            <div class="contacts">
+              <a class="btn" href="mailto:sb1195@leicester.ac.uk">Email</a>
             </div>
-        </div>
-
-
-
-
-
-        <!-- Member: Badran Salim  -->
-        <div class="subheading">
-            Badran Salim
-            <div class="contact-icons">
-                <a href="mailto:bmss1@leicester.ac.uk" title="Email Badran" onclick="toggleIconColor(this)">
-                    <i class="fa fa-envelope"></i>
-                </a>
-                <i class="fa fa-phone" onclick="togglePhoneNumber('contact-Badran', this)" title="Show Phone Number"></i>
-
-             
-            </div>
-        </div>
-        <div class="title">PhD Student &mdash; 2024</div>
-
-        <div id="contact-Badran" class="contact-info" style="display: none;">
-            Phone: +44 755737447
-        </div>
-
-        
-
-        
-
-        <div class="home_item">
-            <div class="grid-container profile">
-
-                <div class="item1">
-                    <a>
-                        <div class="topic_content">
-                            Badran Salim holds a BSc in Mechanical Engineering (2003) and an MSc in Thermal Applied/Mechanical Engineering (2007) from Mosul University. He spent four years with LG and Samsung, specialising in air conditioning system design, installation, and maintenance. Since May 2010, he has been a faculty member in the Refrigeration and Air Conditioning Department at Northern Technical University. In 2024, Badran began his PhD at the University of Leicester, funded by the Higher Committee for Education Development (HCED) Iraqi Scholarship. His research, "Numerical Solutions for Heat Transfer in Grain Storage in Tropical Climates," investigates renewable energy-based methods to extend wheat storage life in silos while minimising fungal growth and preserving nutritional quality.
-
-                        </div>
-                    </a>
-                </div>
-
-                <div class="item_image">
-                    <div class="image">
-                        <img src="files/Badran_Salim.JPG" style="width:100%;" />
-                    </div>
-                </div>
-
-            </div>
-        </div>
-
-
-
-
-
-        
-
-
-
-
-
-
-
-
-        <!-- Member: Yuqi Xie -->
-        <div class="subheading">
-            Yuqi Xie
-            <div class="contact-icons">
-                <a href="mailto:yx238@leicester.ac.uk" title="Email Yuqi" onclick="toggleIconColor(this)">
-                    <i class="fa fa-envelope"></i>
-                </a>
-                <i class="fa fa-phone" onclick="togglePhoneNumber('contact-Yuqi', this)" title="Show Phone Number"></i>
-
-                <!-- WeChat Icon -->
-                <i class="fa fa-wechat" onclick="toggleWeChat('wechat-Yuqi', this)" title="WeChat"></i>
-            </div>
-        </div>
-        <div class="title">PhD Student &mdash; 2025</div>
-
-        <div id="contact-Yuqi" class="contact-info" style="display: none;">
-            Phone: +44 7423772355
-        </div>
-
-        <div id="wechat-Yuqi" class="contact-info">
-            <!-- Replace with actual QR code or WeChat ID -->
-            <img src="files/WeChat-QR-Code/WeChat-Yuqi.JPG" alt="WeChat QR Code" style="width: 200px;" />
-            <p id="wechat-id" style="margin-top: 5px;">WeChat ID: QiiiiToki7</p>  
-        </div>
-
-        
-
-        <div class="home_item">
-            <div class="grid-container profile">
-
-                <div class="item1">
-                    <a>
-                        <div class="topic_content">
-                            Xie Yuqi graduated in 2025 from the Leicester International Institute at Dalian University of Technology with a degree in Mechanical Engineering. In the same year, she began her PhD studies at the University of Leicester, funded by the China Scholarship Council (CSC). Her research, titled "Sustainable Alloys for Industrial Waste Management Applications," addresses the growing need for advanced materials in environmental remediation, chemical processing, and wastewater treatment.  The project aims to develop high-resilience alloys capable of enduring extreme corrosive and mechanical stresses, conditions under which conventional materials like stainless steel often degrade. Aligned with global sustainability goals, the research integrates computational modelling, advanced metallurgy, and experimental validation to accelerate the design of next-generation alloys.
-
-                        </div>
-                    </a>
-                </div>
-
-                <div class="item_image">
-                    <div class="image">
-                        <img src="files/Yuqi_Xie.JPG" style="width:100%;" />
-                    </div>
-                </div>
-
-            </div>
-        </div>
-
-
-
-
-
-
-
-
-
-
-
-
-        <!-- Member: Ali Naas -->
-        <div class="subheading">
-            Ali Naas
-            <div class="contact-icons">
-                <a href="mailto:an470@leicester.ac.uk" title="Ali Naas" onclick="toggleIconColor(this)">
-                    <i class="fa fa-envelope"></i>
-                </a>
-                <i class="fa fa-phone" onclick="togglePhoneNumber('contact-Ali', this)" title="Show Phone Number"></i>
-
-                
-        </div>
-        </div>
-        <div class="title">PhD Student &mdash; 2026</div>
-
-        <div id="contact-Ali" class="contact-info" style="display: none;">
-            Phone: +44 7546569746
-        </div>
-
-        
-
-        
-
-        <div class="home_item">
-            <div class="grid-container profile">
-
-                <div class="item1">
-                    <a>
-                        <div class="topic_content">
-                            Ali Naas graduated with a First-Class Honours degree in Software Engineering from the University of Leicester in 2024. During his undergraduate studies, he developed a strong interest in applied research, with a particular focus on computer vision techniques and their real-world applications. In January 2026, Ali commenced his PhD at the University of Leicester. His doctoral research sits at the intersection of machine learning, materials science, and nuclear engineering, where he is investigating the use of data-driven and artificial intelligence methods to support the design and development of boron-enhanced, low-activation bainitic steels for fusion reactor applications. Through his work, Ali aims to contribute to the advancement of next-generation materials that enable safer, more efficient, and more sustainable fusion energy systems.
-
-                        </div>
-                    </a>
-                </div>
-
-                <div class="item_image">
-                    <div class="image">
-                        <img src="files/Ali_Naas.jpg" style="width:100%;" />
-                    </div>
-                </div>
-
-            </div>
-        </div>
-
-
-
-
-
-
-
-
-
-
-         <!-- Member: Peng Peng -->
-        <div class="subheading">
-            Peng Peng
-            <div class="contact-icons">
-                <a href="mailto:pp396@leicester.ac.uk" title="Peng Peng" onclick="toggleIconColor(this)">
-                    <i class="fa fa-envelope"></i>
-                </a>
-                <i class="fa fa-phone" onclick="togglePhoneNumber('contact-Peng', this)" title="Show Phone Number"></i>
-
-                
-        </div>
-        </div>
-        <div class="title">PhD Student &mdash; 2026</div>
-
-        <div id="contact-Peng" class="contact-info" style="display: none;">
-            Phone: +44 7887271780
-        </div>
-
-        
-
-        
-
-        <div class="home_item">
-            <div class="grid-container profile">
-
-                <div class="item1">
-                    <a>
-                        <div class="topic_content">
-                            Peng Peng holds a Bachelor’s degree in Environmental Ecological Engineering from Liaoning University (2019) and a Master’s degree in Environmental Science and Engineering from Dalian University of Technology (2025). She began her PhD at the University of Leicester in 2026, supported by the China Scholarship Council (CSC). Her research focuses on the design and microstructural optimisation of bainitic steels for high-temperature applications in harsh environments. She combines computational modelling, machine learning, materials processing and experimental characterisation to investigate how alloy composition and phase transformations influence microstructural evolution and mechanical performance. Her work aims to improve the strength and microstructural stability of these steels at elevated temperatures, while considering cost and environmental sustainability.
-
-                        </div>
-                    </a>
-                </div>
-
-                <div class="item_image">
-                    <div class="image">
-                        <img src="files/Peng_Peng.jpg" style="width:100%;" />
-                    </div>
-                </div>
-
-            </div>
-        </div>
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-       
-
-
-
-
-
-        <!-- ================= Interns ================= -->
-        <h2 id="internship" class="group-section">Research Interns, Short Projects</h2>
-
-
-
-        <!-- Member: Taoufik Chaffake -->
-        <div class="subheading">
-            Taoufik Chaffake
-            <div class="contact-icons">
-                <!-- Email icon opens the default email client -->
-                <a href="mailto:tc360@leicester.ac.uk" title="Email Taoufik" onclick="toggleIconColor(this)">
-                    <i class="fa fa-envelope"></i>
-                </a>
-            </div>
-        </div>
-        <div class="title">Visiting Research Student &mdash; 2026</div>
-
-
-        <div class="home_item">
-            <div class="grid-container profile">
-
-                <div class="item1">
-                    <a>
-                        <div class="topic_content">
-                            Taoufik Chaffake is a second-year Master's student at SIGMA Clermont, a leading French engineering school, where he specialises in Mechanical Engineering with a focus on Structures and Materials. He distinguished himself early in his academic path, graduating from Lycée Charles Péguy with highest honours. He then completed two years of Classes Préparatoires aux Grandes Écoles (CPGE), a highly selective and demanding programme in advanced mathematics and physics, preparing students for France’s competitive engineering school entrance examinations. Taoufik is joining the University of Leicester as a Visiting Research Student, where he will contribute to research on the design, development, and characterisation of advanced metallic alloys, particularly for aerospace and nuclear fusion applications, with a focus on materials capable of performing under extreme conditions.
-                        </div>
-                    </a>
-                </div>
-
-                <div class="item_image">
-                    <div class="image">
-                        <img src="files/Taoufik_Chaffake.jpg" style="width:100%;" />
-                    </div>
-                </div>
-
-            </div>
-        </div>
-
-
-
-
-        <!-- Member: Salaheddine Bouhou -->
-        <div class="subheading">
-            Salaheddine Bouhou
-            <div class="contact-icons">
-                <!-- Email icon opens the default email client -->
-                <a href="mailto:sb1195@leicester.ac.uk" title="Email Salaheddine" onclick="toggleIconColor(this)">
-                    <i class="fa fa-envelope"></i>
-                </a>
-            </div>
-        </div>
-        <div class="title">Visiting Research Student &mdash; 2026</div>
-
-
-        <div class="home_item">
-            <div class="grid-container profile">
-
-                <div class="item1">
-                    <a>
-                        <div class="topic_content">
-                            Salaheddine Bouhou is a second-year student at SIGMA Clermont in France, where he specialises in Mechanical Engineering with a focus on Structures and Materials. He completed two years of Classes Préparatoires aux Grandes Écoles (CPGE), where he built a strong foundation in advanced mathematics and physics. His interests lie in the mechanical behaviour of materials, with particular emphasis on high-temperature alloys. His current work investigates their response under extreme thermal and mechanical loading, supported by finite element analysis (FEA). He aims to better understand deformation mechanisms and performance limits in demanding environments, linking modelling with material behaviour.
-
-                        </div>
-                    </a>
-                </div>
-
-                <div class="item_image">
-                    <div class="image">
-                        <img src="files/Salaheddine_Bouhou.jpg" style="width:100%;" />
-                    </div>
-                </div>
-
-            </div>
-        </div>
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-        
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-        <!-- JavaScript to toggle phone number display and color change -->
-        <script>
-            function togglePhoneNumber(id, icon) {
-                const info = document.getElementById(id);
-
-                // Initially set the phone number to visible and orange
-                info.style.display = info.style.display === 'none' ? 'block' : 'none';
-                icon.classList.toggle('active'); // Toggle icon's active color
-                
-                // After a brief delay, apply the "active" class for green transition
-                if (info.style.display === 'block') {
-                    setTimeout(() => info.classList.add('active'), 800); // 800ms delay
-                    setTimeout(() => { 
-                        info.style.display = 'none'; // Auto Hide after 3 seconds
-                        info.classList.remove('active'); // Reset color
-                        icon.classList.remove('active'); // Remove active color from icon
-                    }, 3000);
-                }
-            }
-
-            // Change email icon color on click
-            function toggleIconColor(element) {
-                const icon = element.querySelector('i');
-                icon.classList.toggle('active');
-            }
-
-
-
-             // for Wechat
-
-
-
-            function toggleWeChat(id, icon) {
-            console.log('WeChat icon clicked');  // Debugging statement
-            const weChatInfo = document.getElementById(id);
-            const weChatID = weChatInfo.querySelector('#wechat-id');
-            
-            // Check the current display state using getComputedStyle
-            const currentDisplay = window.getComputedStyle(weChatInfo).display;
-            
-            // Show or hide QR code based on current display state
-            if (currentDisplay === "none") {
-                // Show WeChat info
-                weChatInfo.style.display = "block";
-                
-                // Initially show the orange color
-                weChatID.classList.remove('active');
-                
-                // Apply the green transition after a delay
-                setTimeout(() => weChatID.classList.add('active'), 800); // 800ms delay
-                
-                // Auto-hide WeChat info and reset after 3 seconds
-                setTimeout(() => {
-                    weChatInfo.style.display = 'none';
-                    weChatID.classList.remove('active'); // Reset color
-                }, 3000);
-            } else {
-                // Hide WeChat info if already displayed
-                weChatInfo.style.display = "none";
-                weChatID.classList.remove('active'); // Reset color
-            }
-        }
-        
-          
-
-        </script>
-    </div>
+          </div>
+        </article>
+    </section>
+  </div>
+</div>
+</main>
+<footer class="site-footer">
+  <div class="wrap">
+    <strong>Alloy Design &amp; Phase Transformations Research Group</strong>
+    <ul><li><a href="index">About</a></li><li><a href="group">Group</a></li><li><a href="research">Research</a></li><li><a href="teaching">Teaching</a></li><li><a href="equipment">Equipment</a></li><li><a href="photographs">Photographs</a></li></ul>
+  </div>
+</footer>
 </body>
-
-
-
-
-
-
-   
-
-        
-
-       
-  
-
-        
-
-       
+</html>

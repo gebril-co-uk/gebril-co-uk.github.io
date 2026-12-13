@@ -10,6 +10,84 @@
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Archivo:wdth,wght@100..125,500..750&family=IBM+Plex+Mono:wght@400;500&family=IBM+Plex+Sans:wght@400;500;600&display=swap">
   <link rel="stylesheet" href="styles/site.css">
+  <style>
+    /* Keep the shared fonts and match the introduction's paragraph size. */
+    .hero p, .slide p { text-align: justify; }
+    .slide p { font-size: 1.08rem; color: var(--text); }
+    .slide cite { line-height: 1.5; }
+    .slide cite span { white-space: nowrap; }
+
+    /* Let the figures sit directly on the page. */
+    .carousel { background: transparent; border: 0; }
+    .slide-media { background: var(--paper); isolation: isolate; border: 0; padding: 0; }
+    .slide-media img { mix-blend-mode: darken; }
+    .slide figcaption { min-width: 0; padding-inline: clamp(24px, 4vw, 56px) 0; }
+    .study-details { display: block; text-decoration: none; }
+    .paper-links { display: flex; gap: 0 1.5rem; flex-wrap: wrap; margin-top: 1rem; }
+    .paper-links a { display: inline-flex; align-items: center; min-height: 44px; font-weight: 500; color: var(--ink); }
+    .slide a:focus-visible { outline-offset: -2px; }
+    .paper-links a:active { color: var(--accent); text-decoration-thickness: 2px; }
+    .carousel-controls { padding-inline: 0; margin-top: 1rem; flex-wrap: wrap; }
+    .carousel-dots button { height: 38px; }
+
+    @media (hover: hover) {
+      .paper-links a:hover { color: var(--accent); text-decoration-thickness: 2px; }
+      .carousel-dots button:not([aria-current="true"]):hover::after { background: var(--ink); }
+    }
+
+    /* Align the titles, citations and links as the slides move. */
+    @media screen {
+      .carousel-view { overflow: clip; }
+      .carousel-track { display: grid; grid-auto-flow: column; grid-auto-columns: 100%; }
+      @supports (grid-template-rows: subgrid) {
+        .carousel-track { grid-template-rows: 1fr repeat(4, auto) 1fr; }
+        .slide, .slide figcaption, .study-details { display: grid; grid-template-rows: subgrid; align-self: stretch; }
+        .slide, .slide-media { grid-row: 1 / -1; }
+        .slide figcaption { grid-row: 2 / -2; }
+        .study-details { grid-row: 1 / 4; }
+        @media (max-width: 760px) {
+          .carousel-track { grid-template-rows: repeat(5, auto); }
+          .slide-media { grid-row: 1; }
+          .slide figcaption { grid-row: 2 / -1; }
+        }
+      }
+      .carousel:not(:has([aria-current])) .carousel-track { display: block; }
+      .carousel:not(:has([aria-current])) .carousel-controls { display: none; }
+    }
+
+    @media (min-width: 761px) {
+      .slide { grid-template-columns: minmax(0, 1.22fr) minmax(0, 1fr); }
+    }
+    @media (min-width: 74rem) {
+      .hero p { max-width: 59.5ch; text-wrap: pretty; }
+      .slide { grid-template-columns: minmax(0, 1fr) 32.5rem; }
+      @supports (text-wrap: balance) {
+        .slide p { text-wrap: balance; text-align-last: justify; }
+      }
+    }
+    @media (max-width: 760px) {
+      .hero p, .slide p { -webkit-hyphens: auto; hyphens: auto; hyphenate-limit-chars: 10 4 4; }
+      .slide figcaption { padding: 1.5rem 0 0; }
+      .slide-media img { height: clamp(210px, 65vw, 320px); }
+    }
+    @media (max-width: 380px) {
+      .header-inner { gap: 10px; height: auto; min-height: calc(var(--header) - 4px); padding-block: .5rem; }
+      .brand { gap: 8px; }
+      .nav-toggle { padding-inline: .6rem; }
+      .hero-grid { grid-template-columns: minmax(0, 1fr); }
+      .hero h1 { overflow-wrap: anywhere; }
+      .carousel-dots { gap: 3px; }
+    }
+    @media (max-width: 335px) {
+      .hero-grid { width: calc(100% - 20px); }
+    }
+    @media print {
+      .carousel-track { display: block; transform: none !important; }
+      .slide { break-inside: avoid; }
+      .slide-media img { height: 12rem; }
+      .carousel-controls { display: none; }
+    }
+  </style>
   <script>document.documentElement.classList.add('js')</script>
   <script src="js/site.js" defer></script>
   <!-- Google Tag Manager -->
@@ -58,33 +136,122 @@ height="0" width="0" style="display:none;visibility:hidden"></iframe></noscript>
   </div>
 </section>
 
-<section class="section wrap">
-  <h2 class="title">Research Highlights</h2>
-  <div class="carousel">
-    <div class="carousel-view"><div class="carousel-track">
-      <figure class="slide">
-        <div class="slide-media"><img src="carousel_slide/Eurofer97.png" alt="Radiation Hardening Effects on Eurofer97 Steel"></div>
-        <figcaption><h3>Radiation Hardening Effects on Eurofer97 Steel</h3><p>Advanced machine learning analysis of radiation hardening in reduced-activation ferritic/martensitic steels.</p><cite>Comput. Mater. Sci. 251 (2025) 113773</cite></figcaption>
-      </figure>
-      <figure class="slide">
-        <div class="slide-media"><img src="carousel_slide/DBTT.png" alt="Effect of Cr on DBTT in Eurofer97 steels across different temperatures"></div>
-        <figcaption><h3>Effect of Cr on DBTT in Eurofer97 steels across different temperatures</h3><p>A Data-driven machine learning model for radiation-induced DBTT shifts in RAFM steels.</p><cite>J. Nucl. Mater. 615 (2025) 155984</cite></figcaption>
-      </figure>
-      <figure class="slide">
-        <div class="slide-media"><img src="carousel_slide/Ms_element.png" alt="Sensitivity analysis showing how variations in individual alloying element concentrations (wt%) influence the predicted Ms."></div>
-        <figcaption><h3>Sensitivity analysis showing how variations in individual alloying element concentrations (wt%) influence the predicted M<sub>s</sub>.</h3><p>Physically- and Knowledge-Informed deep learning for robust prediction of martensite start temperature in steels.</p><cite>Mater. Today Commun. 49 (2025) 113743</cite></figcaption>
-      </figure>
-      <figure class="slide">
-        <div class="slide-media"><img src="carousel_slide/creep_rupture_strength_austenite.png" alt="Development progress of austenitic steels, the numbers in parentheses indicate the creep rupture strength at 700&deg;C for 100,000 h"></div>
-        <figcaption><h3>Development progress of austenitic steels, the numbers in parentheses indicate the creep rupture strength at 700&deg;C for 100,000 h</h3><p>A review on thermal expansion control in Fe-Ni-Cr austenitic alloys: From Invar effect to advanced power systems.</p><cite>Mater. Today Commun. 50C (2025) 114365</cite></figcaption>
-      </figure>
-      <figure class="slide">
-        <div class="slide-media"><video muted loop playsinline preload="metadata" aria-label="Live Transformation"><source src="test.mp4" type="video/mp4"></video></div>
-        <figcaption><h3>Live Transformation</h3><p>Real-time phase transformation</p></figcaption>
-      </figure>
-    </div></div>
+<section class="section wrap" aria-labelledby="highlights">
+  <h2 class="title" id="highlights">Research Highlights</h2>
+  <div class="carousel" role="group" aria-roledescription="carousel" aria-labelledby="highlights">
+    <div class="carousel-view">
+      <div class="carousel-track">
+        <figure class="slide" aria-labelledby="study-1">
+          <a class="slide-media" href="Creep_Fatigue_Design_RAFM_Steels" tabindex="-1">
+            <img src="carousel_slide/creep-fatigue.webp" alt="Figure 1. How creep under sustained stress and fatigue under cyclic loading interact to damage reduced-activation ferritic–martensitic steels.">
+          </a>
+          <figcaption>
+            <a class="study-details" href="Creep_Fatigue_Design_RAFM_Steels" tabindex="-1">
+              <h3 id="study-1">Creep–fatigue design of RAFM steels</h3>
+              <p>
+                We combined two machine learning models with multi-objective optimisation to identify
+                four candidate steel compositions predicted to outperform Eurofer97 in creep tests at
+                650°C and low-cycle fatigue tests at 550°C.
+              </p>
+              <cite>Journal of Nuclear Materials <span>630 (2026) 156750</span></cite>
+            </a>
+            <div class="paper-links">
+              <a class="paper-page" href="Creep_Fatigue_Design_RAFM_Steels" aria-labelledby="abstract-1 study-1"><span id="abstract-1">View abstract</span></a>
+              <a class="paper-pdf" href="papers/Creep_Fatigue_Design_RAFM_Steels.pdf" aria-labelledby="pdf-1 study-1"><span id="pdf-1">Full paper (PDF)</span></a>
+            </div>
+          </figcaption>
+        </figure>
+        <figure class="slide" aria-labelledby="study-2">
+          <a class="slide-media" href="Advanced_machine_learning" tabindex="-1">
+            <img src="carousel_slide/Eurofer97.png" alt="Predicted change in the yield strength of Eurofer97 with irradiation dose and temperature.">
+          </a>
+          <figcaption>
+            <a class="study-details" href="Advanced_machine_learning" tabindex="-1">
+              <h3 id="study-2">Radiation hardening in Eurofer97 steel</h3>
+              <p>
+                Using machine learning, we predicted how irradiation temperature and neutron dose
+                affect the yield strength of Eurofer97. Radiation hardening peaks near 315°C and
+                declines above 375°C as the microstructure recovers.
+              </p>
+              <cite>Computational Materials Science <span>251 (2025) 113773</span></cite>
+            </a>
+            <div class="paper-links">
+              <a class="paper-page" href="Advanced_machine_learning" aria-labelledby="abstract-2 study-2"><span id="abstract-2">View abstract</span></a>
+              <a class="paper-pdf" href="papers/Advanced_machine_learning.pdf" aria-labelledby="pdf-2 study-2"><span id="pdf-2">Full paper (PDF)</span></a>
+            </div>
+          </figcaption>
+        </figure>
+        <figure class="slide" aria-labelledby="study-3">
+          <a class="slide-media" href="Radiation_Induced_DBTT_Shifts" tabindex="-1">
+            <img src="carousel_slide/DBTT.png" alt="Predicted ductile-to-brittle transition temperature as a function of chromium content and irradiation temperature.">
+          </a>
+          <figcaption>
+            <a class="study-details" href="Radiation_Induced_DBTT_Shifts" tabindex="-1">
+              <h3 id="study-3">How chromium affects radiation embrittlement</h3>
+              <p>
+                Our model draws on 490 irradiation cases to predict how chromium affects
+                embrittlement. At elevated irradiation temperatures, chromium concentrations above
+                <span class="inline-math">6 wt.%</span> can lower the ductile-to-brittle transition
+                temperature of steel.
+              </p>
+              <cite>Journal of Nuclear Materials <span>615 (2025) 155984</span></cite>
+            </a>
+            <div class="paper-links">
+              <a class="paper-page" href="Radiation_Induced_DBTT_Shifts" aria-labelledby="abstract-3 study-3"><span id="abstract-3">View abstract</span></a>
+              <a class="paper-pdf" href="papers/Radiation-induced_DBTT_hifts.pdf" aria-labelledby="pdf-3 study-3"><span id="pdf-3">Full paper (PDF)</span></a>
+            </div>
+          </figcaption>
+        </figure>
+        <figure class="slide" aria-labelledby="study-4">
+          <a class="slide-media" href="Prediction_of_Martensite_Start_Temperature" tabindex="-1">
+            <img src="carousel_slide/Ms_element.png" alt="Predicted martensite start temperature as the concentration of each of 15 alloying elements varies.">
+          </a>
+          <figcaption>
+            <a class="study-details" href="Prediction_of_Martensite_Start_Temperature" tabindex="-1">
+              <h3 id="study-4">Predicting the martensite start temperature</h3>
+              <p>
+                We combined alloy composition, physical properties and empirical equations to predict
+                when martensite forms during cooling. For two new steels, predictions differed from
+                dilatometry measurements by only 7°C and 4°C.
+              </p>
+              <cite>Materials Today Communications <span>49 (2025) 113743</span></cite>
+            </a>
+            <div class="paper-links">
+              <a class="paper-page" href="Prediction_of_Martensite_Start_Temperature" aria-labelledby="abstract-4 study-4"><span id="abstract-4">View abstract</span></a>
+              <a class="paper-pdf" href="papers/Martensite_start_temperature.pdf" aria-labelledby="pdf-4 study-4"><span id="pdf-4">Full paper (PDF)</span></a>
+            </div>
+          </figcaption>
+        </figure>
+        <figure class="slide" aria-labelledby="study-5">
+          <a class="slide-media" href="Thermal_Expansion_Review" tabindex="-1">
+            <img src="carousel_slide/creep_rupture_strength_austenite.png" alt="Development of austenitic steels. Values in parentheses give the creep rupture strength in MPa at 700°C for 100,000 hours.">
+          </a>
+          <figcaption>
+            <a class="study-details" href="Thermal_Expansion_Review" tabindex="-1">
+              <h3 id="study-5">Thermal expansion in austenitic steels</h3>
+              <p>
+                Differences in thermal expansion between austenitic and ferritic steels can damage
+                welded joints during thermal cycling. We examine how precipitation and the Invar
+                effect can limit expansion in austenitic alloys.
+              </p>
+              <cite>Materials Today Communications <span>50 (2026) 114365</span></cite>
+            </a>
+            <div class="paper-links">
+              <a class="paper-page" href="Thermal_Expansion_Review" aria-labelledby="abstract-5 study-5"><span id="abstract-5">View abstract</span></a>
+              <a class="paper-pdf" href="papers/Thermal_expansion_review.pdf" aria-labelledby="pdf-5 study-5"><span id="pdf-5">Full paper (PDF)</span></a>
+            </div>
+          </figcaption>
+        </figure>
+      </div>
+    </div>
     <div class="carousel-controls">
-      <div class="carousel-dots"><button type="button" aria-label="Highlight 1"></button><button type="button" aria-label="Highlight 2"></button><button type="button" aria-label="Highlight 3"></button><button type="button" aria-label="Highlight 4"></button><button type="button" aria-label="Highlight 5"></button></div>
+      <div class="carousel-dots">
+        <button type="button" aria-label="Creep–fatigue design of RAFM steels"></button>
+        <button type="button" aria-label="Radiation hardening in Eurofer97 steel"></button>
+        <button type="button" aria-label="How chromium affects radiation embrittlement"></button>
+        <button type="button" aria-label="Predicting the martensite start temperature"></button>
+        <button type="button" aria-label="Thermal expansion in austenitic steels"></button>
+      </div>
       <div class="arrows"><button type="button" data-prev aria-label="Previous highlight">←</button><button type="button" data-next aria-label="Next highlight">→</button></div>
     </div>
   </div>
@@ -107,32 +274,6 @@ height="0" width="0" style="display:none;visibility:hidden"></iframe></noscript>
     </ul>
   </div>
 </section>
-
-<section class="section wrap" aria-labelledby="micro">
-  <h2 id="micro" class="visually-hidden">Microstructures</h2>
-  <div class="figures">
-      <figure>
-        <a class="zoom" href="SEM.png"><img src="SEM.png" alt="SEM of partial bainitic transformation, formed after transformation at 250&deg;C for 10 h (a) with NiAl" loading="lazy"></a>
-        <figcaption>SEM of partial bainitic transformation, formed after transformation at 250&deg;C for 10 h (a) with NiAl. The arrow indicates the intragranular nucleation of bainite from the NiAl precipitates. (b) Without NiAl, nucleation is from the austenite grain boundaries.</figcaption>
-      </figure>
-      <figure>
-        <a class="zoom" href="TEM.png"><img src="TEM.png" alt="STEM bright field images of the transformed alloy" loading="lazy"></a>
-        <figcaption>STEM bright field images of the transformed alloy. Microstructure of an interrupted bainitic transformation at 250&deg;C for (a) 10 h. (b) 50 h, (b) shows the the nucleation of bainite from the NiAl precipitates where the bainite is seen to grow into many directions.</figcaption>
-      </figure>
-      <figure>
-        <a class="zoom" href="IPF-Z-with1.png"><img src="IPF-Z-with1.png" alt="EBSD orientation image, sample transformed isothermally at 250&deg;C for 150 h followed by cooling to ambient temperature" loading="lazy"></a>
-        <figcaption>EBSD orientation image, sample transformed isothermally at 250&deg;C for 150 h followed by cooling to ambient temperature. Bainite nucleated from NiAl promotes a more chaotic and finer bainite structure.</figcaption>
-      </figure>
-      <figure>
-        <a class="zoom" href="IPF-Z-without1.png"><img src="IPF-Z-without1.png" alt="EBSD orientation image, sample transformed isothermally at 250&deg;C for 150 h followed by cooling to ambient temperature" loading="lazy"></a>
-        <figcaption>EBSD orientation image, sample transformed isothermally at 250&deg;C for 150 h followed by cooling to ambient temperature. Grain boundary nucleated bainite.</figcaption>
-      </figure>
-      <figure class="wide">
-        <a class="zoom" href="Pole-figures.png"><img src="Pole-figures.png" alt="Pole figures from a parent austenite grain, (a and b) {100}&gamma; pole figure, (c and d) corresponding {100}&alpha; pole figure, more variants within the austenite grain (c)" loading="lazy"></a>
-        <figcaption>Pole figures from a parent austenite grain, (a and b) {100}&gamma; pole figure, (c and d) corresponding {100}&alpha; pole figure, more variants within the austenite grain (c).</figcaption>
-      </figure>
-  </div>
-</section>
 </main>
 <footer class="site-footer">
   <div class="wrap">
@@ -140,5 +281,31 @@ height="0" width="0" style="display:none;visibility:hidden"></iframe></noscript>
     <ul><li><a href="index">About</a></li><li><a href="group">Group</a></li><li><a href="research">Research</a></li><li><a href="teaching">Teaching</a></li><li><a href="equipment">Equipment</a></li><li><a href="photographs">Photographs</a></li></ul>
   </div>
 </footer>
+<script>
+  // site.js handles rotation and the buttons. Keep the first paper in place until it is in view.
+  document.addEventListener('DOMContentLoaded', () => {
+    const panel = document.querySelector('.carousel');
+    if ('IntersectionObserver' in window) {
+      let visible = false;
+      const update = () => {
+        const paused = !visible || document.hidden || panel.matches(':hover, :focus-within');
+        panel.dispatchEvent(new Event(paused ? 'mouseenter' : 'mouseleave'));
+      };
+      new IntersectionObserver(([entry]) => {
+        visible = entry.intersectionRatio >= 0.2;
+        update();
+      }, { threshold: 0.2 }).observe(panel);
+      document.addEventListener('visibilitychange', update);
+    }
+
+    panel.addEventListener('keydown', event => {
+      if (event.altKey || event.ctrlKey || event.metaKey) return;
+      if (event.key !== 'ArrowLeft' && event.key !== 'ArrowRight') return;
+      event.preventDefault();
+      panel.querySelector(event.key === 'ArrowLeft' ? '[data-prev]' : '[data-next]').click();
+      panel.querySelector('[aria-current="true"]').focus({ preventScroll: true });
+    });
+  });
+</script>
 </body>
 </html>

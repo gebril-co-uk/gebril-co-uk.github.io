@@ -1,0 +1,36 @@
+/* Leave space above the next year when the albums stack. */
+.album-years {
+  grid-template-columns: repeat(auto-fit, minmax(min(100%, 330px), 1fr));
+  row-gap: 56px;
+}
+
+/* Each group opens with a landscape photograph. */
+.visit-album {
+  display: grid;
+  gap: clamp(12px, 1.7vw, 20px);
+  padding-block: clamp(24px, 3.5vw, 44px) 0;
+}
+.visit-album .gallery {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: inherit;
+}
+.visit-album .zoom {
+  display: block;
+  overflow: hidden;
+  border-radius: var(--radius);
+  cursor: zoom-in;
+}
+.visit-album img { height: 100%; object-fit: cover; }
+@media (max-width: 719px) {
+  .visit-album .zoom:first-child { grid-column: 1 / -1; }
+}
+@media (min-width: 720px) {
+  .visit-album .gallery:first-child { grid-template-columns: 2fr 1fr; }
+  .visit-album .gallery:first-child .zoom:first-child { grid-row: span 2; }
+  .visit-album .gallery:last-child { grid-template-columns: 16fr 9fr 9fr; }
+}
+@media (hover: hover) and (prefers-reduced-motion: no-preference) {
+  .visit-album img { transition: transform .25s ease; }
+  .visit-album .zoom:hover img { transform: scale(1.025); }
+}

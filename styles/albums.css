@@ -34,3 +34,26 @@
   .visit-album img { transition: transform .25s ease; }
   .visit-album .zoom:hover img { transform: scale(1.025); }
 }
+
+/* Barcelona. Keep each caption with its group of three photographs. */
+.barcelona .gallery { margin: 0; min-width: 0; }
+.barcelona .zoom { min-width: 0; min-height: 0; }
+.barcelona figcaption {
+  grid-column: 1 / -1;
+  border-left: 3px solid var(--accent);
+  padding: 0 0 0 14px;
+  text-wrap: pretty;
+}
+.barcelona .gallery:not(:last-child) figcaption { margin-bottom: 1.1em; }
+@media (min-width: 720px) {
+  .barcelona .gallery.feature { grid-template-columns: 2fr 1fr; }
+  .barcelona .feature .zoom:first-child { grid-row: span 2; }
+  .barcelona .gallery.city { grid-template-columns: 16fr 9fr 16fr; }
+  .barcelona .gallery.beach { grid-template-columns: 64fr 27fr 36fr; }
+  .barcelona .gallery.evening { grid-template-columns: 64fr 36fr 27fr; }
+}
+@media (max-width: 719px) {
+  .barcelona .gallery.city { grid-template-columns: 9fr 16fr; }
+  .barcelona .gallery.beach { grid-template-columns: 3fr 4fr; }
+  .barcelona .gallery.evening { grid-template-columns: 4fr 3fr; }
+}

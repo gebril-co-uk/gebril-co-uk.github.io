@@ -9,85 +9,7 @@
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Archivo:wdth,wght@100..125,500..750&family=IBM+Plex+Mono:wght@400;500&family=IBM+Plex+Sans:wght@400;500;600&display=swap">
-  <link rel="stylesheet" href="styles/site.css">
-  <style>
-    /* Keep the shared fonts and match the introduction's paragraph size. */
-    .hero p, .slide p { text-align: justify; }
-    .slide p { font-size: 1.08rem; color: var(--text); }
-    .slide cite { line-height: 1.5; }
-    .slide cite span { white-space: nowrap; }
-
-    /* Let the figures sit directly on the page. */
-    .carousel { background: transparent; border: 0; }
-    .slide-media { background: var(--paper); isolation: isolate; border: 0; padding: 0; }
-    .slide-media img { mix-blend-mode: darken; }
-    .slide figcaption { min-width: 0; padding-inline: clamp(24px, 4vw, 56px) 0; }
-    .study-details { display: block; text-decoration: none; }
-    .paper-links { display: flex; gap: 0 1.5rem; flex-wrap: wrap; margin-top: 1rem; }
-    .paper-links a { display: inline-flex; align-items: center; min-height: 44px; font-weight: 500; color: var(--ink); }
-    .slide a:focus-visible { outline-offset: -2px; }
-    .paper-links a:active { color: var(--accent); text-decoration-thickness: 2px; }
-    .carousel-controls { padding-inline: 0; margin-top: 1rem; flex-wrap: wrap; }
-    .carousel-dots button { height: 38px; }
-
-    @media (hover: hover) {
-      .paper-links a:hover { color: var(--accent); text-decoration-thickness: 2px; }
-      .carousel-dots button:not([aria-current="true"]):hover::after { background: var(--ink); }
-    }
-
-    /* Align the titles, citations and links as the slides move. */
-    @media screen {
-      .carousel-view { overflow: clip; }
-      .carousel-track { display: grid; grid-auto-flow: column; grid-auto-columns: 100%; }
-      @supports (grid-template-rows: subgrid) {
-        .carousel-track { grid-template-rows: 1fr repeat(4, auto) 1fr; }
-        .slide, .slide figcaption, .study-details { display: grid; grid-template-rows: subgrid; align-self: stretch; }
-        .slide, .slide-media { grid-row: 1 / -1; }
-        .slide figcaption { grid-row: 2 / -2; }
-        .study-details { grid-row: 1 / 4; }
-        @media (max-width: 760px) {
-          .carousel-track { grid-template-rows: repeat(5, auto); }
-          .slide-media { grid-row: 1; }
-          .slide figcaption { grid-row: 2 / -1; }
-        }
-      }
-      .carousel:not(:has([aria-current])) .carousel-track { display: block; }
-      .carousel:not(:has([aria-current])) .carousel-controls { display: none; }
-    }
-
-    @media (min-width: 761px) {
-      .slide { grid-template-columns: minmax(0, 1.22fr) minmax(0, 1fr); }
-    }
-    @media (min-width: 74rem) {
-      .hero p { max-width: 59.5ch; text-wrap: pretty; }
-      .slide { grid-template-columns: minmax(0, 1fr) 32.5rem; }
-      @supports (text-wrap: balance) {
-        .slide p { text-wrap: balance; text-align-last: justify; }
-      }
-    }
-    @media (max-width: 760px) {
-      .hero p, .slide p { -webkit-hyphens: auto; hyphens: auto; hyphenate-limit-chars: 10 4 4; }
-      .slide figcaption { padding: 1.5rem 0 0; }
-      .slide-media img { height: clamp(210px, 65vw, 320px); }
-    }
-    @media (max-width: 380px) {
-      .header-inner { gap: 10px; height: auto; min-height: calc(var(--header) - 4px); padding-block: .5rem; }
-      .brand { gap: 8px; }
-      .nav-toggle { padding-inline: .6rem; }
-      .hero-grid { grid-template-columns: minmax(0, 1fr); }
-      .hero h1 { overflow-wrap: anywhere; }
-      .carousel-dots { gap: 3px; }
-    }
-    @media (max-width: 335px) {
-      .hero-grid { width: calc(100% - 20px); }
-    }
-    @media print {
-      .carousel-track { display: block; transform: none !important; }
-      .slide { break-inside: avoid; }
-      .slide-media img { height: 12rem; }
-      .carousel-controls { display: none; }
-    }
-  </style>
+  <link rel="stylesheet" href="styles/site.css?v=2">
   <script>document.documentElement.classList.add('js')</script>
   <script src="js/site.js" defer></script>
   <!-- Google Tag Manager -->
@@ -98,7 +20,7 @@ j=d.createElement(s),dl=l!='dataLayer'?'&l='+l:'';j.async=true;j.src=
 })(window,document,'script','dataLayer','GTM-TT2JC483');</script>
 <!-- End Google Tag Manager -->
 </head>
-<body>
+<body class="home">
 <!-- Google Tag Manager (noscript) -->
 <noscript><iframe src="https://www.googletagmanager.com/ns.html?id=GTM-TT2JC483"
 height="0" width="0" style="display:none;visibility:hidden"></iframe></noscript>

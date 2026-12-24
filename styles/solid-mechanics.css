@@ -1,0 +1,67 @@
+/* Specific to the two teaching pages. Shared rules live in site.css. */
+/* Retain the course index, lesson rows and heading treatment of teaching.html. */
+.book-invite .title a{color:inherit;text-decoration:none}
+.book-invite .title a:hover{color:var(--accent);text-decoration:underline}
+.volume-link{display:grid;grid-template-columns:132px minmax(0,1fr);gap:clamp(20px,3vw,34px);align-items:center;padding:clamp(18px,2.2vw,26px);background:var(--surface);border:1px solid var(--line);border-radius:var(--radius);color:var(--ink);text-decoration:none}
+.volume-link img{display:block;width:100%;height:auto;box-shadow:3px 6px 12px #0f2d3b2e}
+.volume-link:hover{border-color:var(--ink)}
+.volume-copy{display:grid;justify-items:start;gap:9px}
+.volume-note{font:500 .8rem/1.45 var(--mono);color:var(--accent);text-transform:uppercase;letter-spacing:.06em}
+.volume-copy strong{font:650 clamp(1.15rem,2vw,1.45rem)/1.25 var(--display);text-wrap:balance}
+.volume-info{max-width:52ch;line-height:1.48;margin-bottom:5px}
+.volume-link:hover .btn{background:#99390f;border-color:#99390f}
+@media(max-width:600px){
+  .volume-link{grid-template-columns:clamp(86px,24vw,112px) minmax(0,1fr);gap:14px 18px;padding:16px}
+  .volume-copy{display:contents}
+  .volume-link img{grid-row:1/3}
+  .volume-note{align-self:end;font-size:.76rem;letter-spacing:.035em}
+  .volume-copy strong{align-self:start;font-size:1.16rem}
+  .volume-info,.volume-link .btn{grid-column:1/-1;justify-self:start}
+  .volume-info{font-size:1rem;margin:0}
+}
+@media(max-width:405px){
+  .header-inner{gap:10px;min-height:calc(var(--header) - 4px);height:auto;padding-block:.45rem}
+  .brand{gap:8px}.brand strong{font-size:.91rem}.brand img{width:31px;height:35px}
+  .with-index{grid-template-columns:minmax(0,1fr)}
+  .side-index li{max-width:100%}.side-index a{padding:7px 10px}
+  .volume-link{padding:13px;gap:12px}.volume-copy strong{font-size:1.07rem}
+  .volume-note{font-size:.73rem}
+}
+.book-page .inside{width:min(1140px,100% - 40px);margin-inline:auto}
+.book-page #intro{background-color:var(--ink);color:white}
+.book-page #intro h1{color:white;line-height:1.13}
+.book-page #intro .hero{padding-block:clamp(35px,6vw,70px)}
+.book-page .hero p{text-align:start}
+.book-page .volume-note{color:#ffb48a}
+.book-page #rail{top:calc(var(--header) + 20px)}
+.book-page #rail a,.book-page .back,.book-page .jump a,.book-page .row a,.book-page .id{text-decoration:none}
+.book-page .name{color:var(--ink)}
+.book-page .crumb::before{content:none}
+.book-page .crumb{margin-bottom:.5rem}
+.book-page .stripe{background:var(--seam) center/92px}
+.book-page #content h2{font-size:clamp(1.55rem,3.3vw,2rem);margin-bottom:20px}
+.book-page .row .btn{font:500 .81rem/1.3 var(--mono);padding:6px 12px}
+.book-page .hero .cover{flex:none}
+.book-page :is(article,.group,#overview,#book){scroll-margin-top:.8rem}
+.book-page details p{text-align:left}
+.book-page .group h3{font-size:clamp(1.2rem,2.7vw,1.55rem)}
+.book-page #content .jump a{color:var(--ink)}
+.book-page #content .jump a:hover,.book-page #rail a:hover{color:var(--accent)}
+.book-page .book-start{margin:20px 0 0;display:flex;gap:10px;flex-wrap:wrap}
+.book-page .book-start a{font-size:.86rem}
+.book-page .tabs button{color:var(--ink);font-family:var(--body);font-size:15px}
+.book-page .tabs button.on{background:var(--ink);color:white;border-color:var(--ink)}
+.book-page button{cursor:pointer}
+@media(max-width:750px){.book-page .row .btn{font-size:.76rem}.book-page #intro .hero{align-items:center}.book-page article{padding:14px}}
+@media(max-width:405px){.book-page .inside{width:calc(100% - 24px)}.book-page .row .name+.btn{margin-left:0}}
+@media print{.book-page article{break-inside:auto}.book-page article h3,.book-page article .id,.book-page article p:first-of-type{break-after:avoid}.book-page .site-header,.book-page .site-footer{display:none}}
+
+.brand img[src$="grains.svg"]{background:var(--ink)}
+.book-page .hero .book-start{color:#ffb48a}
+.book-page article p{text-align:start}
+.book-page .jump{display:flex;flex-wrap:wrap;gap:5px}
+.book-page .jump a{padding:4px 8px}
+.book-page .row .btn:focus-visible,.book-page details summary:focus-visible{outline:3px solid var(--accent);outline-offset:2px}
+.book-page #overview .back{display:inline-block;margin-right:1.5rem}
+@media(max-width:550px){.book-page .row .btn{margin:2px 0!important;padding:6px 9px}.book-page .row .name{font-size:15px}.book-page .hero>div{min-width:min(200px,100%)}}
+@media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}}
